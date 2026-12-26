@@ -46,7 +46,7 @@
     return;
   }
   const t = r.tender, left = DB.left(t.closing_date);
-  const title = DB.nice(t.title), org = DB.nice(t.organization || "");
+  const title = (DB.nice || String)(t.title), org = (DB.nice || String)(t.organization || "");
   document.title = `${title.length > 70 ? title.slice(0, 67).trim() + "…" : title} – DailyBoli`;
   const closed = new Date(t.closing_date) < new Date();
   const changes = (r.changes || []).map((c) => {
