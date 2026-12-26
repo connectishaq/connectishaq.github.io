@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tender details – DailyBoli</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F4BD8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.facts { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 12px 18px; font-size: 15px; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; }
+.time { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: var(--blue); line-height: 1; }
+.time.soon { color: var(--warn); }
+.steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.steps li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; font-size: 14px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; gap: 2px; } .facts dd { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="./"><i>D</i><span>Daily<b>Boli</b></span></a>
+  <nav class="nav"><a href="tenders.html">Tenders</a><a class="hide-sm" href="./#pricing">Pricing</a><a href="account.html" data-signin>Sign in</a><a class="btn" data-join href="#">Try free</a></nav>
+</div></header>
+
+<main class="wrap" id="main"><div class="card muted">Loading tender…</div></main>
+
+<footer class="foot"><span>© 2026 DailyBoli · An independent alert service, not affiliated with PPRA or any buyer. Always confirm details on the official page before you bid.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
+
+<script src="site.js"></script>
+<script>
+(async function () {
+  const no = new URLSearchParams(location.search).get("no") || "";
+  const main = document.getElementById("main");
+  const r = await DB.call("tender", { no });
+  if (!r.ok || !r.tender) {
+    main.innerHTML = `<div class="card"><h1 style="font-size: 28px">Tender not found</h1><p class="soft">It may have closed and been removed. <a href="tenders.html">See open tenders</a>.</p></div>`;
+    return;
+  }
+  const t = r.tender, left = DB.left(t.closing_date);
+  document.title = `${t.title} – ${t.organization || "Tender"} – DailyBoli`;
+  const closed = new Date(t.closing_date) < new Date();
+  const changes = (r.changes || []).map((c) => {
+    const what = c.field === "closing_date" ? `Closing date changed from ${DB.when(c.old_value)} to ${DB.when(c.new_value)}`
+      : c.field === "status" ? `Status changed from “${DB.esc(c.old_value || "–")}” to “${DB.esc(c.new_value || "–")}”`
+      : `${DB.esc(c.field)} changed`;
+    return `<li><span class="muted">${DB.when(c.detected_at, false)}</span><span>${what}</span></li>`;
+  }).join("");
+  const desc = (t.description || "").trim();
+  main.innerHTML = `
+    <p style="margin: 0 0 14px; font-size: 14px"><a href="tenders.html" style="text-decoration: none">← All open tenders</a></p>
+    <div class="grid">
+      <article class="card" style="display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span class="tag">${DB.esc(t.source_name)}</span>
+          ${t.tender_type ? `<span class="tag grey">${DB.esc(t.tender_type)}</span>` : ""}
+          ${t.category ? `<span class="tag grey">${DB.esc(t.category)}</span>` : ""}
+          ${(r.changes || []).some((c) => c.field === "closing_date") ? `<span class="tag warn">Date changed</span>` : ""}
+          ${closed ? `<span class="tag warn">Closed</span>` : ""}
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <h1 style="font-size: 32px; line-height: 1.15">${DB.esc(t.title)}</h1>
+          <span class="soft" style="font-size: 16px">${DB.esc(t.organization || "")}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          ${t.details_url ? `<a class="btn" href="${DB.esc(t.details_url)}" target="_blank" rel="noopener">Open on ${DB.esc(DB.officialName(t.source))} ↗</a>` : ""}
+          <button class="btn ghost" id="share">Share on WhatsApp</button>
+        </div>
+        ${desc && desc !== t.title ? `<section><h3 style="font-size: 18px; margin-bottom: 8px">Details</h3><p class="soft" style="margin: 0; line-height: 1.6">${DB.esc(desc)}</p></section>` : ""}
+        <section><h3 style="font-size: 18px; margin-bottom: 12px">Key facts</h3>
+          <dl class="facts">
+            <dt>Reference</dt><dd>${DB.esc(t.tender_no)}</dd>
+            ${t.advertised_date ? `<dt>Advertised</dt><dd>${DB.when(t.advertised_date, false)}</dd>` : ""}
+            <dt>Closing</dt><dd>${DB.when(t.closing_date)}</dd>
+            ${t.status ? `<dt>Status on the portal</dt><dd>${DB.esc(t.status)}</dd>` : ""}
+            <dt>Found by DailyBoli</dt><dd>${DB.when(t.first_seen)}</dd>
+          </dl>
+        </section>
+        ${changes ? `<section><h3 style="font-size: 18px; margin-bottom: 12px">What changed</h3><ul class="steps">${changes}</ul></section>` : ""}
+        <p class="note" style="margin: 0">DailyBoli collects public notices. Bidding documents, bid security and the exact submission rules are on the official page: always check there before you bid.</p>
+      </article>
+      <aside style="display: flex; flex-direction: column; gap: 16px">
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px">
+          <span class="muted" style="font-size: 14px">Time left to bid</span>
+          <span class="time ${left.soon ? "soon" : ""}">${left.text.replace(" left", "")}</span>
+          <span class="soft" style="font-size: 14px">Closes ${DB.when(t.closing_date)} PKT</span>
+        </div>
+        <div class="card" style="background: var(--ink); color: #FFF; border: 0; display: flex; flex-direction: column; gap: 10px">
+          <strong style="font-size: 18px">Never miss one like this</strong>
+          <p style="margin: 0; color: #CBD5E1; font-size: 14px; line-height: 1.5">DailyBoli sends new tenders for your trade to WhatsApp every morning by 8, with reminders before they close.</p>
+          <a class="btn" data-join href="#" style="align-self: flex-start">Start 7-day free trial</a>
+        </div>
+      </aside>
+    </div>`;
+  document.querySelectorAll("[data-join]").forEach((a) => { a.href = DB.joinLink(); a.target = "_blank"; a.rel = "noopener"; });
+  document.getElementById("share").addEventListener("click", () => {
+    const text = `${t.title}\n${t.organization || ""}\nCloses ${DB.when(t.closing_date)}\n${location.href}`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>

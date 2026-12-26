@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open tenders in Pakistan today – DailyBoli</title>
+<meta name="description" content="Search every open government, NGO and company tender in Pakistan: federal PPRA, Punjab, Sindh, KP, Balochistan, AJK, GB, World Bank and newspapers. Updated every 3 hours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F4BD8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+.side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 18px; }
+.side h3 { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-family: Inter, sans-serif; font-weight: 700; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; align-items: start; background: #FFF; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; text-decoration: none; color: inherit; }
+.row:hover { border-color: #C7D0E0; box-shadow: 0 4px 14px rgba(15, 23, 42, .05); }
+.row strong { font-size: 16px; line-height: 1.35; }
+.row .meta { font-size: 13px; color: var(--muted); grid-column: 1; }
+.row .left { font-size: 13px; font-weight: 700; color: var(--soft); white-space: nowrap; }
+.row .left.soon { color: var(--warn); }
+.row .close { font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 18px 0; }
+.cta { background: var(--ink); color: #FFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.cta p { margin: 0; color: #CBD5E1; font-size: 14px; line-height: 1.5; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .side { position: static; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="./"><i>D</i><span>Daily<b>Boli</b></span></a>
+  <nav class="nav"><a class="on" href="tenders.html">Tenders</a><a class="hide-sm" href="./#pricing">Pricing</a><a href="account.html" data-signin>Sign in</a><a class="btn" data-join href="#">Try free</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 22px">
+    <div><h1 style="font-size: 36px">Open tenders</h1><p class="soft" id="summary" style="margin: 6px 0 0">Every open tender we collect, updated every 3 hours.</p></div>
+    <form id="searchForm" style="display: flex; gap: 8px; flex: 1 1 360px; max-width: 520px">
+      <input class="field" id="q" type="search" placeholder="Search: laptops, solar, PESCO, TS0000…" aria-label="Search tenders">
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="card" style="display: flex; flex-direction: column; gap: 12px">
+        <h3>Trade</h3>
+        <select class="field" id="trade" aria-label="Trade"><option value="">All trades</option></select>
+        <h3 style="margin-top: 6px">Source</h3>
+        <div id="sources" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+        <h3 style="margin-top: 6px">Sort</h3>
+        <div style="display: flex; gap: 8px"><button class="chip on" data-sort="closing">Closing soonest</button><button class="chip" data-sort="new">Newest</button></div>
+      </div>
+      <div class="cta">
+        <strong style="font-size: 18px">Get these on WhatsApp</strong>
+        <p>Pick your trades once. Every morning by 8 we send only the new tenders for you, plus closing-date changes.</p>
+        <a class="btn" data-join href="#" style="align-self: flex-start">Start 7-day free trial</a>
+      </div>
+    </aside>
+
+    <section>
+      <div class="list" id="list"><div class="card muted">Loading tenders…</div></div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot"><span>© 2026 DailyBoli · An independent alert service, not affiliated with PPRA or any buyer. Always confirm details on the official page before you bid.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
+
+<script src="site.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const state = { q: params.get("q") || "", trade: params.get("trade") || "", source: params.get("source") || "", sort: params.get("sort") || "closing", page: +(params.get("page") || 1) };
+  const $ = (id) => document.getElementById(id);
+  $("q").value = state.q;
+
+  function url() {
+    const p = new URLSearchParams();
+    for (const k of ["q", "trade", "source", "sort"]) if (state[k] && !(k === "sort" && state[k] === "closing")) p.set(k, state[k]);
+    if (state.page > 1) p.set("page", state.page);
+    history.replaceState(null, "", "tenders.html" + (p.toString() ? "?" + p : ""));
+  }
+
+  async function load() {
+    url();
+    document.querySelectorAll("[data-sort]").forEach((b) => b.classList.toggle("on", b.dataset.sort === state.sort));
+    document.querySelectorAll("[data-source]").forEach((b) => b.classList.toggle("on", b.dataset.source === state.source));
+    $("list").innerHTML = '<div class="card muted">Loading tenders…</div>';
+    const r = await DB.call("search", state);
+    if (!r.ok) { $("list").innerHTML = '<div class="card err">Couldn\'t load tenders. Please try again.</div>'; return; }
+    $("summary").textContent = `${r.total.toLocaleString()} open tender${r.total === 1 ? "" : "s"}` +
+      (state.trade ? ` for ${state.trade}` : "") + (state.q ? ` matching “${state.q}”` : "") + ". Updated every 3 hours.";
+    $("list").innerHTML = r.items.length ? r.items.map((t) => {
+      const left = DB.left(t.closing_date);
+      return `<a class="row" href="t.html?no=${encodeURIComponent(t.tender_no)}">
+        <strong>${DB.esc(t.title)}</strong><span class="left ${left.soon ? "soon" : ""}">${left.text}</span>
+        <span class="meta">${DB.esc(t.organization || "")}</span><span class="close">Closes ${DB.when(t.closing_date, false)}</span>
+        <span class="meta"><span class="tag grey">${DB.esc(t.source_name)}</span> ${t.tender_type ? `<span class="tag grey">${DB.esc(t.tender_type)}</span>` : ""}</span>
+      </a>`;
+    }).join("") : '<div class="card"><strong>No open tenders match.</strong><p class="soft" style="margin: 6px 0 0">Try fewer words, another trade, or all sources.</p></div>';
+    const pager = [];
+    if (r.page > 1) pager.push(`<button class="btn ghost" data-page="${r.page - 1}">← Previous</button>`);
+    if (r.pages > 1) pager.push(`<span class="muted" style="font-size: 14px">Page ${r.page} of ${r.pages}</span>`);
+    if (r.page < r.pages) pager.push(`<button class="btn ghost" data-page="${r.page + 1}">Next →</button>`);
+    $("pager").innerHTML = pager.join("");
+  }
+
+  DB.call("stats").then((s) => {
+    if (!s.sources) return;
+    $("trade").innerHTML = '<option value="">All trades</option>' + s.trades.map((t) => `<option ${t === state.trade ? "selected" : ""}>${DB.esc(t)}</option>`).join("");
+    $("sources").innerHTML = `<button class="chip ${state.source ? "" : "on"}" data-source="">All <small>${s.total.toLocaleString()}</small></button>` +
+      s.sources.filter((x) => x.open > 0).map((x) => `<button class="chip" data-source="${x.id}">${DB.esc(x.name)} <small>${x.open.toLocaleString()}</small></button>`).join("");
+    document.querySelectorAll("[data-source]").forEach((b) => b.classList.toggle("on", b.dataset.source === state.source));
+  });
+
+  $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); state.q = $("q").value.trim(); state.page = 1; load(); });
+  $("trade").addEventListener("change", () => { state.trade = $("trade").value; state.page = 1; load(); });
+  document.addEventListener("click", (e) => {
+    const s = e.target.closest("[data-source]"); if (s) { state.source = s.dataset.source; state.page = 1; load(); return; }
+    const o = e.target.closest("[data-sort]"); if (o) { state.sort = o.dataset.sort; state.page = 1; load(); return; }
+    const p = e.target.closest("[data-page]"); if (p) { state.page = +p.dataset.page; load(); scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>

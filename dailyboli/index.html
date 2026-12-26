@@ -1,7 +1,254 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DailyBoli · Pakistan tender alerts on WhatsApp</title>
-<style>body{margin:0;background:#F8FAFC;color:#0E1525;font:17px/1.6 Inter,system-ui,"Segoe UI",sans-serif}main{max-width:640px;margin:0 auto;padding:72px 24px}b{color:#2F4BD8}a{color:#2F4BD8}</style></head>
-<body><main><p><b style="font-size:22px">DailyBoli</b></p><h1 style="letter-spacing:-0.03em">Every tender for your trade, on WhatsApp each morning.</h1>
-<p>Government, private and NGO tenders from across Pakistan. Coming soon.</p>
-<p><a href="privacy.html">Privacy policy</a> · <a href="mailto:mishaqsharif82@gmail.com">Contact</a></p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DailyBoli – Government and private tenders for your trade, every morning on WhatsApp</title>
+<meta name="description" content="DailyBoli reads every tender in Pakistan – federal, provincial, AJK, GB, NGOs and newspapers – and sends you only the ones for your trade on WhatsApp by 8 AM. 7-day free trial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F4BD8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0E1525;background:#FFFFFF;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:#2F4BD8}a:hover{color:#2339B3}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700;letter-spacing:-0.03em}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+@keyframes tb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tb-ring{0%{transform:translate(-50%,-50%) scale(.4);opacity:.55}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@keyframes tb-up{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+@keyframes tb-scan{0%,100%{top:8%}50%{top:84%}}
+@keyframes tb-in1{0%,8%{opacity:0;transform:translateX(-24px)}14%,92%{opacity:1;transform:translateX(0)}100%{opacity:0}}
+@keyframes tb-in2{0%,28%{opacity:0;transform:translateX(-24px)}34%,92%{opacity:1;transform:translateX(0)}100%{opacity:0}}
+@keyframes tb-in3{0%,48%{opacity:0;transform:translateX(-24px)}54%,92%{opacity:1;transform:translateX(0)}100%{opacity:0}}
+@keyframes tb-wa{0%,66%{opacity:0;transform:translateY(16px) scale(.96)}74%,92%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0}}
+@keyframes tb-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes tb-drift{0%{background-position:0 0}100%{background-position:48px 48px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+
+<style>
+@media (max-width: 700px) { h1 { font-size: 40px !important; } h2 { font-size: 32px !important; } header nav { display: none !important; } }
+</style>
+</head>
+<body>
+
+<div style="width: 100%; background: #FFFFFF">
+<div style="width: 100%; position: relative; overflow: hidden; background: #F8FAFC">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: -280px; width: 1400px; height: 820px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(47,75,216,0.18), rgba(47,75,216,0.06) 55%, rgba(47,75,216,0)); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(#E9EDF5 1px, transparent 1px), linear-gradient(90deg, #E9EDF5 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 35%, #000, transparent 80%); mask-image: radial-gradient(ellipse 70% 65% at 50% 35%, #000, transparent 80%)"></div>
+<header style="position: relative; max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px"><a href="./" style="display: flex; align-items: center; gap: 10px; color: #0E1525; text-decoration: none"><span style="width: 34px; height: 34px; border-radius: 11px; background: #2F4BD8; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.03em">Daily<span style="color: #2F4BD8">Boli</span></span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 999px; font-size: 15px"><a href="tenders.html" style="color: inherit; text-decoration: none">Tenders</a><a href="#how" style="color: #0E1525; text-decoration: none; padding: 9px 16px; border-radius: 999px">How it works</a><a href="#features" style="color: #475569; text-decoration: none; padding: 9px 16px; border-radius: 999px">Features</a><a href="#pricing" style="color: #475569; text-decoration: none; padding: 9px 16px; border-radius: 999px">Pricing</a><a href="#faq" style="color: #475569; text-decoration: none; padding: 9px 16px; border-radius: 999px">FAQ</a></nav>
+<div style="display: flex; gap: 8px; align-items: center"><a href="account.html" data-signin style="color: #0E1525; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 14px">Sign in</a><a data-join href="#" style="background: #0E1525; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 999px">Try free</a></div>
+</header>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 56px 32px 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<h1 style="margin: 0; max-width: 860px; font-size: 64px; line-height: 1.05">What do you supply? <span style="color: #2F4BD8">We’ll find the tenders.</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #475569">Pick your trade. Every morning at 8 you get only the government and private tenders you can bid on, on WhatsApp.</p>
+<div style="width: 100%; max-width: 760px; background: #FFFFFF; border: 1px solid #D5DCE8; border-radius: 26px; padding: 10px; box-shadow: 0 24px 60px rgba(15,23,42,0.08); display: flex; flex-direction: column; gap: 10px; text-align: left">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="flex-grow: 1; font-size: 18px; color: #0E1525"><span id="tp-label">Solar</span><span style="color: #64748B"> tenders open now, across Pakistan</span></span><a data-join href="#" style="height: 48px; display: flex; align-items: center; padding: 0 20px; border-radius: 999px; background: #2F4BD8; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Send me these</a></div>
+<div role="radiogroup" aria-label="Trade" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 8px">
+<span id="tp-trades" style="display:contents"></span>
+</div>
+</div>
+<div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 8px; text-align: left">
+<span style="font-size: 13px; color: #64748B; padding: 0 6px">Open right now, from our live list</span>
+<span id="tp-rows" style="display:contents"></span>
+</div>
+</div>
+</div>
+<section aria-label="Sources" style="border-top: 1px solid #E5E9F2; border-bottom: 1px solid #E5E9F2; background: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 44px; font-size: 15px; color: #64748B"><span>Reading every 3 hours from</span><span id="src-strip" style="display:contents"><strong style="color: #1E293B; font-weight: 600">Federal PPRA</strong><strong style="color: #1E293B; font-weight: 600">All provinces</strong><strong style="color: #1E293B; font-weight: 600">AJK and GB</strong><strong style="color: #1E293B; font-weight: 600">NGOs and companies</strong></span></div></section>
+<section id="how" style="position: relative; background: #FFFFFF">
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<span style="font-size: 14px; font-weight: 700; color: #2F4BD8; padding: 6px 14px; border-radius: 999px; background: #EEF2FF">How it works</span>
+<h2 style="margin: 0; font-size: 50px; line-height: 1.08; max-width: 820px">Hundreds of notices go in. <span style="color: #64748B">Only yours come out.</span></h2>
+</div>
+
+<div role="img" aria-label="Animation: a stream of notices passes a filter for your trade and cities, matching tenders appear, then a WhatsApp message" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 300px; min-width: 0; position: relative; height: 420px; border-radius: 28px; background: #F8FAFC; border: 1px solid #E5E9F2; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent)">
+<div style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px; animation: tb-up 16s linear infinite">
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Repair of boundary wall · C&amp;W Multan</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Supply of surgical gloves · DHQ Sahiwal</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #2F4BD8; font-size: 13px; color: #0E1525; font-weight: 600">Annual reports printing · FBR</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Hiring of security guards · PSO</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Misc. spares and goods · Navy</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #2F4BD8; font-size: 13px; color: #0E1525; font-weight: 600">Exam answer books · FBISE</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Solar panels for BHU · Health Dept</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Office furniture · PIA</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #2F4BD8; font-size: 13px; color: #0E1525; font-weight: 600">Forms and registers · SNGPL</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Road carpeting · NHA</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Repair of boundary wall · C&amp;W Multan</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Supply of surgical gloves · DHQ Sahiwal</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #2F4BD8; font-size: 13px; color: #0E1525; font-weight: 600">Annual reports printing · FBR</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Hiring of security guards · PSO</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Misc. spares and goods · Navy</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #2F4BD8; font-size: 13px; color: #0E1525; font-weight: 600">Exam answer books · FBISE</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Solar panels for BHU · Health Dept</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Office furniture · PIA</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #2F4BD8; font-size: 13px; color: #0E1525; font-weight: 600">Forms and registers · SNGPL</span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; color: #64748B">Road carpeting · NHA</span>
+</div>
+<span style="position: absolute; left: 20px; bottom: 34px; font-size: 13px; font-weight: 700; color: #0E1525; background: #FFFFFF; padding: 6px 12px; border-radius: 999px; box-shadow: 0 4px 14px rgba(15,23,42,0.08)">1 · Every new notice</span>
+</div>
+
+<div style="flex: 1 1 280px; min-width: 0; position: relative; height: 420px; border-radius: 28px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div style="position: absolute; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, transparent, #2F4BD8, transparent); box-shadow: 0 0 20px 4px rgba(47,75,216,0.35); animation: tb-scan 4s ease-in-out infinite"></div>
+<div style="position: relative; width: 78%; background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 50px rgba(47,75,216,0.16)">
+<span style="font-size: 13px; font-weight: 700; color: #2F4BD8">Your filter</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 6px 12px; border-radius: 999px; background: #0E1525; color: #FFFFFF; font-weight: 600">Printing</span><span style="padding: 6px 12px; border-radius: 999px; background: #0E1525; color: #FFFFFF; font-weight: 600">Stationery</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 6px 12px; border-radius: 999px; background: #EEF2FF; color: #2F4BD8; font-weight: 600">Islamabad</span><span style="padding: 6px 12px; border-radius: 999px; background: #EEF2FF; color: #2F4BD8; font-weight: 600">Lahore</span></span>
+<span style="font-size: 12px; line-height: 1.45; color: #64748B">We read every notice and match it to your trade, even ones filed under “Miscellaneous”.</span>
+</div>
+<span style="position: absolute; left: 20px; bottom: 34px; font-size: 13px; font-weight: 700; color: #0E1525; background: #FFFFFF; padding: 6px 12px; border-radius: 999px">2 · Sorted for you</span>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; position: relative; height: 420px; border-radius: 28px; background: #F8FAFC; border: 1px solid #E5E9F2; padding: 24px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; animation: tb-in1 10s infinite"><strong>Annual reports printing</strong><span style="color: #C2410C; font-weight: 700">2d</span></span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; animation: tb-in2 10s infinite"><strong>Exam answer books</strong><span style="color: #C2410C; font-weight: 700">3d</span></span>
+<span style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E9F2; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; animation: tb-in3 10s infinite"><strong>Forms and registers</strong><span style="color: #475569; font-weight: 600">11d</span></span>
+<div style="margin-top: 8px; background: #E9FBEF; border-radius: 6px 20px 20px 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.45; animation: tb-wa 10s infinite">
+<span style="display: flex; justify-content: space-between; font-size: 12px; color: #475569"><strong style="color: #1FA855">WhatsApp · DailyBoli</strong>08:00</span>
+<span><strong>6 new tenders</strong> for Printing and Stationery in Islamabad and Lahore.</span>
+</div>
+<span style="position: absolute; left: 20px; bottom: 34px; font-size: 13px; font-weight: 700; color: #0E1525; background: #DFE7FF; padding: 6px 12px; border-radius: 999px">3 · On your phone at 8</span>
+</div>
+</div>
+</div>
+</section>
+<section id="features" style="background: #F8FAFC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px">
+<h2 style="margin: 0; font-size: 48px; line-height: 1.08; max-width: 720px">Small details. <span style="color: #64748B">Big difference on bid day.</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #DFE7FF; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px; min-height: 280px">
+<h3 style="margin: 0; font-size: 24px">Date changes, flagged first</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #1E2A5A">Closing moved or tender cancelled? It leads your next bulletin.</p>
+<span style="margin-top: auto; align-self: flex-start; background: #FFFFFF; border-radius: 16px; padding: 12px 16px; font-size: 14px; display: flex; gap: 10px; align-items: center"><span style="color: #C2410C; font-weight: 700">Extended</span>20 → 24 Dec</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px; min-height: 280px">
+<h3 style="margin: 0; font-size: 24px">A countdown on every tender</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #475569">Tap “Remind me” on any tender and we message you 2 days before it closes.</p>
+<span style="margin-top: auto; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; color: #2F4BD8; line-height: 1">2d 20h</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px; min-height: 280px">
+<h3 style="margin: 0; font-size: 24px">Your WhatsApp is your login</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #475569">Open full tender pages with a 6-digit code. No passwords.</p>
+<span style="margin-top: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px"><span style="height: 44px; border-radius: 12px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">4</span><span style="height: 44px; border-radius: 12px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">8</span><span style="height: 44px; border-radius: 12px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">2</span><span style="height: 44px; border-radius: 12px; border: 2px solid #2F4BD8; box-sizing: border-box"></span><span style="height: 44px; border-radius: 12px; border: 1px solid #E5E9F2"></span><span style="height: 44px; border-radius: 12px; border: 1px solid #E5E9F2"></span></span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px; min-height: 280px">
+<h3 style="margin: 0; font-size: 24px">Private, one-to-one</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #475569">No group chats. Your number and trade stay with us. Reply STOP any time.</p>
+<span style="margin-top: auto; font-size: 14px; color: #64748B">Change your trades any time, on WhatsApp or here</span>
+</div>
+<div style="grid-column: 1 / -1; background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 28px; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<span style="display: flex; flex-direction: column; gap: 8px; max-width: 440px"><h3 style="margin: 0; font-size: 24px">39 trades. Pick up to 6.</h3><span style="font-size: 16px; color: #475569; line-height: 1.55">From solar and civil works to relief items, scrap auctions and surveys.</span></span>
+<span style="flex: 1 1 520px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px"><span style="padding: 9px 16px; border-radius: 999px; background: #0E1525; color: #FFFFFF; font-weight: 600">Printing</span><span style="padding: 9px 16px; border-radius: 999px; border: 1px solid #D5DCE8">IT hardware</span><span style="padding: 9px 16px; border-radius: 999px; border: 1px solid #D5DCE8">Software</span><span style="padding: 9px 16px; border-radius: 999px; background: #0E1525; color: #FFFFFF; font-weight: 600">Solar energy</span><span style="padding: 9px 16px; border-radius: 999px; border: 1px solid #D5DCE8">Civil works</span><span style="padding: 9px 16px; border-radius: 999px; border: 1px solid #D5DCE8">Electrical</span><span style="padding: 9px 16px; border-radius: 999px; border: 1px solid #D5DCE8">Medical equipment</span><span style="padding: 9px 16px; border-radius: 999px; border: 1px solid #D5DCE8">Furniture</span><span style="padding: 9px 16px; border-radius: 999px; border: 1px solid #D5DCE8">Security</span><span style="padding: 9px 16px; border-radius: 999px; border: 1px solid #D5DCE8">+ 30 more</span></span>
+</div>
+</div>
+</div>
+</section>
+<div id="pricing" style="width: 100%; position: relative; overflow: hidden; background: #FFFFFF">
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><span style="position: absolute; left: 82%; top: 52%; width: 288px; height: 288px; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid #E5E9F2"></span><span style="position: absolute; left: 82%; top: 52%; width: 480px; height: 480px; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid #E5E9F2"></span><span style="position: absolute; left: 82%; top: 52%; width: 672px; height: 672px; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid #E5E9F2"></span></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<span style="align-self: flex-start; font-size: 14px; font-weight: 700; color: #2F4BD8; padding: 6px 14px; border-radius: 999px; background: #EEF2FF">Pricing</span>
+<h2 style="margin: 0; font-size: 48px; line-height: 1.08">One won tender pays for <span style="color: #2F4BD8">years of DailyBoli.</span></h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 600">What is a typical contract worth to you?</span>
+<div role="radiogroup" aria-label="Contract value" style="display: flex; flex-wrap: wrap; gap: 8px"><span id="roi-vals" style="display:contents"></span></div>
+</div>
+<div style="background: #F8FAFC; border: 1px solid #E5E9F2; border-radius: 24px; padding: 26px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #64748B">If you win just one</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: #2F4BD8; line-height: 1"><span id="roi-years">5</span> years</span><span style="font-size: 13px; color: #64748B">of DailyBoli is covered</span></span>
+<span style="flex: 1 1 200px; font-size: 14px; line-height: 1.55; color: #475569">Based on the yearly plan (Rs 20,000) and a 10% profit on a <span id="roi-value">Rs 10 lakh</span> contract.</span>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 32px; padding: 36px; box-shadow: 0 30px 70px rgba(15,23,42,0.10); display: flex; flex-direction: column; gap: 20px">
+<span style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 17px; font-weight: 700">DailyBoli</span><span style="font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #EEF2FF; color: #2F4BD8">7 days free</span></span>
+<span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.03em">Rs 2,000</span><span style="font-size: 16px; color: #64748B"> / month</span></span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 18px; background: #EEF2FF; border: 1px solid #DFE7FF">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px"><strong>Yearly: Rs 20,000</strong><span style="color: #475569"> / year</span></span><span style="font-size: 13px; color: #475569">About Rs 1,667 a month · you save Rs 4,000</span></span>
+<span style="flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #2F4BD8; color: #FFFFFF">2 months free</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="display: flex; gap: 12px; align-items: center; font-size: 15px; color: #1E293B"><span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #EEF2FF; color: #2F4BD8; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Up to 6 trades, all of Pakistan</span><span style="display: flex; gap: 12px; align-items: center; font-size: 15px; color: #1E293B"><span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #EEF2FF; color: #2F4BD8; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>08:00 bulletin on WhatsApp</span><span style="display: flex; gap: 12px; align-items: center; font-size: 15px; color: #1E293B"><span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #EEF2FF; color: #2F4BD8; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Full tender pages on the web</span><span style="display: flex; gap: 12px; align-items: center; font-size: 15px; color: #1E293B"><span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #EEF2FF; color: #2F4BD8; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Date-change and cancellation alerts</span><span style="display: flex; gap: 12px; align-items: center; font-size: 15px; color: #1E293B"><span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #EEF2FF; color: #2F4BD8; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Deadline reminders</span><span style="display: flex; gap: 12px; align-items: center; font-size: 15px; color: #1E293B"><span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #EEF2FF; color: #2F4BD8; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Search every open tender on the web</span></div>
+<a data-join href="#" style="height: 56px; display: flex; align-items: center; justify-content: center; background: #2F4BD8; color: #FFFFFF; text-decoration: none; border-radius: 999px; font-weight: 600; font-size: 16px">Start 7-day free trial</a>
+<span style="font-size: 13px; color: #64748B; text-align: center">Pick monthly or yearly after your trial · pay by JazzCash</span>
+</div>
+</div>
+</div>
+<section id="faq" style="background: #F8FAFC">
+<div style="max-width: 820px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-size: 42px; line-height: 1.1; text-align: center">Questions</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<details open="" style="background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 22px; padding: 22px 26px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 700">Is DailyBoli an official government service?<span aria-hidden="true" style="color: #2F4BD8">−</span></summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #475569">No. We collect public notices and link each tender to its official page. Always confirm details there before you bid.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 22px; padding: 22px 26px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 700">How do I open tenders on the website?<span aria-hidden="true" style="color: #2F4BD8">+</span></summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #475569">Anyone can search open tenders here. To change your trades or see your plan, sign in with your WhatsApp number and the code we send you.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 22px; padding: 22px 26px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 700">Which portals do you cover?<span aria-hidden="true" style="color: #2F4BD8">+</span></summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #475569">Federal PPRA, every province (Punjab, Sindh, KP, Balochistan), Azad Kashmir and Gilgit-Baltistan, World Bank projects, NGO and company tender pages, and tender ads in Dawn and Jang.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 22px; padding: 22px 26px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 700">How do I pay?<span aria-hidden="true" style="color: #2F4BD8">+</span></summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #475569">By JazzCash. Send the payment screenshot on WhatsApp and we extend your plan the same day.</p></details>
+</div>
+</div>
+</section>
+<section id="contact" style="background: #FFFFFF; padding: 24px 16px 16px">
+<div style="max-width: 1240px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 36px; border: 1px solid #D5DCE8; background: radial-gradient(circle at 20% 30%, rgba(47,75,216,0.16), transparent 45%), radial-gradient(circle at 85% 80%, rgba(106,130,242,0.20), transparent 50%), #F8FAFC; padding: 88px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><span style="position: absolute; left: 88%; top: 50%; width: 189px; height: 189px; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid #E5E9F2"></span><span style="position: absolute; left: 88%; top: 50%; width: 315px; height: 315px; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid #E5E9F2"></span><span style="position: absolute; left: 88%; top: 50%; width: 441px; height: 441px; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid #E5E9F2"></span><span style="position: absolute; left: 88%; top: 50%; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(47,75,216,0.35); animation: tb-ring 6s ease-out infinite 0s"></span><span style="position: absolute; left: 88%; top: 50%; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(47,75,216,0.35); animation: tb-ring 6s ease-out infinite 2s"></span><span style="position: absolute; left: 88%; top: 50%; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(47,75,216,0.35); animation: tb-ring 6s ease-out infinite 4s"></span></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 14px; max-width: 680px"><h2 style="margin: 0; font-size: 50px; line-height: 1.06">Har tender, har subah. <span style="color: #2F4BD8">On your phone by 8.</span></h2><span style="font-size: 16px; color: #475569">Questions? <a data-join="HELP" href="#">Message us on WhatsApp</a> · Mon–Sat, 9 AM – 7 PM</span></div>
+<div style="position: relative"><a data-join href="#" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 8px 0 24px; background: #2F4BD8; color: #FFFFFF; text-decoration: none; border-radius: 999px; font-weight: 600; font-size: 16px; box-shadow: 0 10px 24px rgba(47,75,216,0.25)">Start 7-day free trial<span style="width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #2F4BD8; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #64748B"><span>© 2026 DailyBoli · An independent alert service, not affiliated with PPRA or any buyer.</span><span><a href="privacy.html" style="color: #475569">Privacy</a> · <a href="terms.html" style="color: #475569">Terms</a></span></div>
+</section>
+</div>
+
+
+<script src="site.js"></script>
+<script>
+(function () {
+  const TRADES = ["Solar", "Electrical", "IT hardware", "Civil works / Construction", "Medical / Health", "Furniture"];
+  const SHORT = (t) => t.split("/")[0].trim();
+  const pill = (on) => "min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; " +
+    (on ? "border: 1px solid #0E1525; background: #0E1525; color: #FFFFFF; font-weight: 600" : "border: 1px solid #E5E9F2; background: #F8FAFC; color: #0E1525");
+  let trade = TRADES[0];
+  function drawTrades() {
+    document.getElementById("tp-trades").innerHTML = TRADES.map((t) =>
+      `<button type="button" role="radio" aria-checked="${t === trade}" data-t="${DB.esc(t)}" style="${pill(t === trade)}">${DB.esc(SHORT(t))}</button>`).join("");
+    document.getElementById("tp-label").textContent = SHORT(trade);
+  }
+  async function drawRows() {
+    const box = document.getElementById("tp-rows");
+    box.innerHTML = '<div style="padding: 14px 18px; color: #64748B; font-size: 14px">Loading live tenders…</div>';
+    const r = await DB.call("search", { trade, page: 1 });
+    const items = (r.items || []).slice(0, 3);
+    document.getElementById("tp-label").textContent = (r.total ? r.total.toLocaleString() + " " : "") + SHORT(trade);
+    box.innerHTML = items.length ? items.map((t) => {
+      const left = DB.left(t.closing_date);
+      return `<a href="t.html?no=${encodeURIComponent(t.tender_no)}" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 16px; padding: 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center"><strong style="font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">${DB.esc(t.title)}</strong><span style="font-size: 13px; font-weight: 700; color: ${left.soon ? "#C2410C" : "#475569"}">${left.text}</span><span style="font-size: 13px; color: #64748B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">${DB.esc(t.organization || "")} · ${DB.esc(t.source_name)}</span><span style="font-size: 12px; color: #2F4BD8; font-weight: 600">Matched: ${DB.esc(SHORT(trade))}</span></a>`;
+    }).join("") + `<a href="tenders.html?trade=${encodeURIComponent(trade)}" style="padding: 6px; font-size: 14px; font-weight: 600">See all ${r.total ? r.total.toLocaleString() + " " : ""}open ${DB.esc(SHORT(trade))} tenders →</a>`
+      : '<div style="padding: 14px 18px; color: #64748B; font-size: 14px">No open tenders for this trade right now.</div>';
+  }
+  document.getElementById("tp-trades").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-t]"); if (!b) return;
+    trade = b.dataset.t; drawTrades(); drawRows();
+  });
+  drawTrades(); drawRows();
+
+  // live sources strip
+  DB.call("stats").then((s) => {
+    if (!s.sources) return;
+    const strong = (t) => `<strong style="color: #1E293B; font-weight: 600">${t}</strong>`;
+    const shown = s.sources.filter((x) => x.open > 0);
+    document.getElementById("src-strip").innerHTML = shown.map((x) => strong(DB.esc(x.name)) ).join("") +
+      `<span>· ${s.total.toLocaleString()} tenders open today</span>`;
+  });
+
+  // pricing: what one won contract covers
+  const V = [["Rs 5 lakh", 500000], ["Rs 10 lakh", 1000000], ["Rs 25 lakh", 2500000], ["Rs 50 lakh", 5000000]];
+  let vi = 1;
+  const vpill = (on) => "min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer; " +
+    (on ? "border: 1px solid #2F4BD8; background: #2F4BD8; color: #FFFFFF; font-weight: 600" : "border: 1px solid #D5DCE8; background: #FFFFFF; color: #0E1525");
+  function drawRoi() {
+    document.getElementById("roi-vals").innerHTML = V.map(([l], k) => `<button type="button" role="radio" aria-checked="${k === vi}" data-k="${k}" style="${vpill(k === vi)}">${l}</button>`).join("");
+    const yrs = (V[vi][1] * 0.1) / 20000;
+    document.getElementById("roi-years").textContent = yrs >= 10 ? Math.round(yrs) : yrs.toFixed(1).replace(".0", "");
+    document.getElementById("roi-value").textContent = V[vi][0];
+  }
+  document.getElementById("roi-vals").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) { vi = +b.dataset.k; drawRoi(); } });
+  drawRoi();
+})();
+</script>
+</body>
+</html>
