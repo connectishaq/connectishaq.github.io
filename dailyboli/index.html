@@ -217,7 +217,7 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 </div>
 
 
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 <script>
 (function () {
   const TRADES = ["Solar", "Electrical", "IT hardware", "Civil works / Construction", "Medical / Health", "Furniture"];
@@ -238,7 +238,7 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
     document.getElementById("tp-label").textContent = (r.total ? r.total.toLocaleString() + " " : "") + SHORT(trade);
     box.innerHTML = items.length ? items.map((t) => {
       const left = DB.left(t.closing_date);
-      return `<a href="t.html?no=${encodeURIComponent(t.tender_no)}" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 16px; padding: 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center"><strong style="font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">${DB.esc(DB.nice(t.title))}</strong><span style="font-size: 13px; font-weight: 700; color: ${left.soon ? "#C2410C" : "#475569"}">${left.text}</span><span style="font-size: 13px; color: #64748B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">${DB.esc(DB.nice(t.organization || ""))} · ${DB.esc(t.source_name)}</span><span style="font-size: 12px; color: #2F4BD8; font-weight: 600">Matched: ${DB.esc(SHORT(trade))}</span></a>`;
+      return `<a href="t.html?no=${encodeURIComponent(t.tender_no)}" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E5E9F2; border-radius: 16px; padding: 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center"><strong style="font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">${DB.esc((DB.nice || String)(t.title))}</strong><span style="font-size: 13px; font-weight: 700; color: ${left.soon ? "#C2410C" : "#475569"}">${left.text}</span><span style="font-size: 13px; color: #64748B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">${DB.esc((DB.nice || String)(t.organization || ""))} · ${DB.esc(t.source_name)}</span><span style="font-size: 12px; color: #2F4BD8; font-weight: 600">Matched: ${DB.esc(SHORT(trade))}</span></a>`;
     }).join("") + `<a href="tenders.html?trade=${encodeURIComponent(trade)}" style="padding: 6px; font-size: 14px; font-weight: 600">See all ${r.total ? r.total.toLocaleString() + " " : ""}open ${DB.esc(SHORT(trade))} tenders →</a>`
       : '<div style="padding: 14px 18px; color: #64748B; font-size: 14px">No open tenders for this trade right now.</div>';
   }
