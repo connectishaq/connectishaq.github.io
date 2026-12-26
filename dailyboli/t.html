@@ -60,7 +60,7 @@
           ${closed ? `<span class="tag warn">Closed</span>` : ""}
         </div>
         <div style="display: flex; flex-direction: column; gap: 10px">
-          <h1 style="font-size: 32px; line-height: 1.15">${DB.esc(t.title)}</h1>
+          <h1 style="font-size: ${t.title.length > 140 ? 22 : t.title.length > 80 ? 26 : 32}px; line-height: 1.2">${DB.esc(t.title)}</h1>
           <span class="soft" style="font-size: 16px">${DB.esc(t.organization || "")}</span>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
