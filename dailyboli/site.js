@@ -40,6 +40,30 @@ const DB = {
     if (days === 0) return { text: `${hours}h left`, soon: true };
     return { text: days === 1 ? "1 day left" : `${days} days left`, soon: days <= 3 };
   },
+  // Many portals post titles in ALL CAPS. Show them in Title Case, keeping codes (IESCO, RCC, HT/LT, 72/2026-27) as they are.
+  nice(text) {
+    const t = String(text ?? "").trim();
+    const letters = t.replace(/[^A-Za-z]/g, "");
+    if (letters.length < 12 || letters.replace(/[^A-Z]/g, "").length / letters.length < 0.75) return t;
+    const ACR = new Set("IESCO LESCO PESCO MEPCO FESCO GEPCO HESCO SEPCO QESCO TESCO IESCO KE NHA WAPDA NTDC PSO SNGPL SSGC OGDCL PPL PIA PTCL FBR SBP PAA HIT TMC DHQ THQ BHU RHC PPRA EPADS NIT RFP EOI RFQ ICB NCB GST KV KVA MVA LED CCTV IT PC AC DC UPS ICU CT MRI ICT CDA LDA KDA KMC MCL PHA WASA PDA NUST LUMS IBA AKU QAU FBISE CMH PAF PN GHQ PCSIR NADRA NTN ATL HEC NDMA PDMA UNDP UNICEF WHO WFP USAID GIZ JICA ADB SMBZAN NIH PIMS NICVD JPMC KP AJK GB ISB LHR KHI PSDP ADP SDG BOQ BOT EV CNG LPG HSD POL OEM SS MS GI PVC HDPE UPVC DI RCC TV".split(" "));
+    const SMALL = new Set(["a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with", "via", "per", "into", "x"]);
+    let first = true;
+    return t.split(/(\s+)/).map((w) => {
+      if (/^\s+$/.test(w)) return w;
+      const core = w.replace(/^[("'\[#]+|[)"'.,:;\]]+$/g, "");
+      const keep = /\d/.test(core) || /[\/&]/.test(core) || ACR.has(core) || (core.length > 1 && core.length <= 4 && !/[AEIOUY]/.test(core));
+      let out;
+      if (core === "X") out = w.replace("X", "x");
+      else if (keep) out = w;
+      else {
+        const low = w.toLowerCase();
+        out = !first && SMALL.has(core.toLowerCase()) ? low : low.replace(/[a-z]/, (c) => c.toUpperCase());
+      }
+      if (/[A-Za-z]/.test(core)) first = false;
+      return out;
+    }).join("");
+  },
+  logo: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>',
   // "Bidding documents" link: the official page we read the tender from
   officialName(source) {
     return { ppra: "PPRA (EPMS)", sindh: "Sindh EPADS", kp: "KP EPADS", punjab: "PPRA Punjab", balochistan: "BPPRA",
@@ -51,5 +75,6 @@ const DB = {
 // Every page: WhatsApp links get the right number, and the header shows "My account" when signed in.
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-join]").forEach((a) => { a.href = DB.joinLink(a.dataset.join || "JOIN"); a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll(".brand i").forEach((i) => { i.innerHTML = DB.logo; });
   if (DB.token()) document.querySelectorAll("[data-signin]").forEach((a) => { a.textContent = "My account"; });
 });

@@ -15,7 +15,14 @@
 .time.soon { color: var(--warn); }
 .steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .steps li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; font-size: 14px; }
-@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; gap: 2px; } .facts dd { margin-bottom: 10px; } }
+.when-sm { display: none; }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; gap: 14px; } .facts { grid-template-columns: 1fr; gap: 2px; } .facts dd { margin-bottom: 10px; }
+  .ttl { font-size: 22px !important; }
+  .when-sm { display: block; font-size: 15px; padding: 10px 14px; border-radius: 12px; background: var(--tint); }
+  .when-sm b { color: var(--blue); } .when-sm b.soon { color: var(--warn); }
+  .time { font-size: 40px; }
+}
 </style>
 </head>
 <body>
@@ -39,7 +46,8 @@
     return;
   }
   const t = r.tender, left = DB.left(t.closing_date);
-  document.title = `${t.title} – ${t.organization || "Tender"} – DailyBoli`;
+  const title = DB.nice(t.title), org = DB.nice(t.organization || "");
+  document.title = `${title.length > 70 ? title.slice(0, 67).trim() + "…" : title} – DailyBoli`;
   const closed = new Date(t.closing_date) < new Date();
   const changes = (r.changes || []).map((c) => {
     const what = c.field === "closing_date" ? `Closing date changed from ${DB.when(c.old_value)} to ${DB.when(c.new_value)}`
@@ -48,6 +56,9 @@
     return `<li><span class="muted">${DB.when(c.detected_at, false)}</span><span>${what}</span></li>`;
   }).join("");
   const desc = (t.description || "").trim();
+  // many portals repeat the title (cut short) as the description: only show it when it adds something
+  const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const descAdds = desc && !norm(t.title).startsWith(norm(desc).slice(0, 30)) && norm(desc) !== norm(t.title);
   main.innerHTML = `
     <p style="margin: 0 0 14px; font-size: 14px"><a href="tenders.html" style="text-decoration: none">← All open tenders</a></p>
     <div class="grid">
@@ -60,14 +71,15 @@
           ${closed ? `<span class="tag warn">Closed</span>` : ""}
         </div>
         <div style="display: flex; flex-direction: column; gap: 10px">
-          <h1 style="font-size: ${t.title.length > 140 ? 22 : t.title.length > 80 ? 26 : 32}px; line-height: 1.2">${DB.esc(t.title)}</h1>
-          <span class="soft" style="font-size: 16px">${DB.esc(t.organization || "")}</span>
+          <h1 class="ttl" style="font-size: ${title.length > 140 ? 22 : title.length > 80 ? 26 : 32}px; line-height: 1.25">${DB.esc(title)}</h1>
+          <span class="soft" style="font-size: 16px">${DB.esc(org)}</span>
+          <span class="when-sm"><b class="${left.soon ? "soon" : ""}">${left.text}</b> · closes ${DB.when(t.closing_date)} PKT</span>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
           ${t.details_url ? `<a class="btn" href="${DB.esc(t.details_url)}" target="_blank" rel="noopener">Open on ${DB.esc(DB.officialName(t.source))} ↗</a>` : ""}
           <button class="btn ghost" id="share">Share on WhatsApp</button>
         </div>
-        ${desc && desc !== t.title ? `<section><h3 style="font-size: 18px; margin-bottom: 8px">Details</h3><p class="soft" style="margin: 0; line-height: 1.6">${DB.esc(desc)}</p></section>` : ""}
+        ${descAdds ? `<section><h3 style="font-size: 18px; margin-bottom: 8px">Details</h3><p class="soft" style="margin: 0; line-height: 1.6">${DB.esc(DB.nice(desc))}</p></section>` : ""}
         <section><h3 style="font-size: 18px; margin-bottom: 12px">Key facts</h3>
           <dl class="facts">
             <dt>Reference</dt><dd>${DB.esc(t.tender_no)}</dd>
@@ -95,7 +107,7 @@
     </div>`;
   document.querySelectorAll("[data-join]").forEach((a) => { a.href = DB.joinLink(); a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("share").addEventListener("click", () => {
-    const text = `${t.title}\n${t.organization || ""}\nCloses ${DB.when(t.closing_date)}\n${location.href}`;
+    const text = `${title}\n${org}\nCloses ${DB.when(t.closing_date)}\n${location.href}`;
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   });
 })();

@@ -15,7 +15,7 @@
 .list { display: flex; flex-direction: column; gap: 10px; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; align-items: start; background: #FFF; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; text-decoration: none; color: inherit; }
 .row:hover { border-color: #C7D0E0; box-shadow: 0 4px 14px rgba(15, 23, 42, .05); }
-.row strong { font-size: 16px; line-height: 1.35; }
+.row strong { font-size: 16px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .row .meta { font-size: 13px; color: var(--muted); grid-column: 1; }
 .row .left { font-size: 13px; font-weight: 700; color: var(--soft); white-space: nowrap; }
 .row .left.soon { color: var(--warn); }
@@ -23,7 +23,24 @@
 .pager { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 18px 0; }
 .cta { background: var(--ink); color: #FFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
 .cta p { margin: 0; color: #CBD5E1; font-size: 14px; line-height: 1.5; }
-@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .side { position: static; } }
+.filt summary { display: none; }
+.cta.inline { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 14px; } .side { position: static; }
+  .side > .cta { display: none; } .cta.inline { display: flex; }
+  .filt summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; cursor: pointer; font-weight: 600; }
+  .filt summary::-webkit-details-marker { display: none; }
+  .filt summary .sel { font-weight: 500; color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; text-align: right; }
+  .filt[open] summary { margin-bottom: 14px; }
+  .filt .fbody { display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; padding: 14px 16px; border-radius: 16px; gap: 6px 10px; }
+  .row strong { font-size: 15px; flex: 1 1 100%; order: 1; }
+  .row .meta { flex: 1 1 100%; order: 2; }
+  .row .left { order: 3; } .row .close { order: 4; text-align: left; }
+  .row .meta:last-child { order: 5; flex: 0 1 auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .row .close::before { content: "· "; }
+  .head h1 { font-size: 30px !important; }
+}
 </style>
 </head>
 <body>
@@ -33,7 +50,7 @@
 </div></header>
 
 <main class="wrap">
-  <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 22px">
+  <div class="head" style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 22px">
     <div><h1 style="font-size: 36px">Open tenders</h1><p class="soft" id="summary" style="margin: 6px 0 0">Every open tender we collect, updated every 3 hours.</p></div>
     <form id="searchForm" style="display: flex; gap: 8px; flex: 1 1 360px; max-width: 520px">
       <input class="field" id="q" type="search" placeholder="Search: laptops, solar, PESCO, TS0000…" aria-label="Search tenders">
@@ -43,14 +60,17 @@
 
   <div class="layout">
     <aside class="side">
-      <div class="card" style="display: flex; flex-direction: column; gap: 12px">
+      <details class="card filt" id="filt" open>
+        <summary><span>Filters</span><span class="sel" id="filtSel"></span><span aria-hidden="true">▾</span></summary>
+        <div class="fbody" style="display: flex; flex-direction: column; gap: 12px">
         <h3>Trade</h3>
         <select class="field" id="trade" aria-label="Trade"><option value="">All trades</option></select>
         <h3 style="margin-top: 6px">Source</h3>
         <div id="sources" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
         <h3 style="margin-top: 6px">Sort</h3>
         <div style="display: flex; gap: 8px"><button class="chip on" data-sort="closing">Closing soonest</button><button class="chip" data-sort="new">Newest</button></div>
-      </div>
+        </div>
+      </details>
       <div class="cta">
         <strong style="font-size: 18px">Get these on WhatsApp</strong>
         <p>Pick your trades once. Every morning by 8 we send only the new tenders for you, plus closing-date changes.</p>
@@ -82,8 +102,18 @@
     history.replaceState(null, "", "tenders.html" + (p.toString() ? "?" + p : ""));
   }
 
+  const INLINE_CTA = `<div class="cta inline"><strong style="font-size: 17px">Get these on WhatsApp every morning</strong>
+    <p>Pick your trades once. By 8 AM you get only the new tenders for you, plus closing-date changes.</p>
+    <a class="btn" href="${DB.joinLink()}" target="_blank" rel="noopener" style="align-self: flex-start">Start 7-day free trial</a></div>`;
+  let sourceNames = {};
+  function filtSummary() {
+    const bits = [state.trade, sourceNames[state.source], state.sort === "new" ? "Newest" : ""].filter(Boolean);
+    $("filtSel").textContent = bits.join(" · ") || "All trades, all sources";
+  }
+  if (matchMedia("(max-width: 900px)").matches) $("filt").removeAttribute("open");
+
   async function load() {
-    url();
+    url(); filtSummary();
     document.querySelectorAll("[data-sort]").forEach((b) => b.classList.toggle("on", b.dataset.sort === state.sort));
     document.querySelectorAll("[data-source]").forEach((b) => b.classList.toggle("on", b.dataset.source === state.source));
     $("list").innerHTML = '<div class="card muted">Loading tenders…</div>';
@@ -94,11 +124,11 @@
     $("list").innerHTML = r.items.length ? r.items.map((t) => {
       const left = DB.left(t.closing_date);
       return `<a class="row" href="t.html?no=${encodeURIComponent(t.tender_no)}">
-        <strong>${DB.esc(t.title)}</strong><span class="left ${left.soon ? "soon" : ""}">${left.text}</span>
-        <span class="meta">${DB.esc(t.organization || "")}</span><span class="close">Closes ${DB.when(t.closing_date, false)}</span>
+        <strong>${DB.esc(DB.nice(t.title))}</strong><span class="left ${left.soon ? "soon" : ""}">${left.text}</span>
+        <span class="meta">${DB.esc(DB.nice(t.organization || ""))}</span><span class="close">Closes ${DB.when(t.closing_date, false)}</span>
         <span class="meta"><span class="tag grey">${DB.esc(t.source_name)}</span> ${t.tender_type ? `<span class="tag grey">${DB.esc(t.tender_type)}</span>` : ""}</span>
       </a>`;
-    }).join("") : '<div class="card"><strong>No open tenders match.</strong><p class="soft" style="margin: 6px 0 0">Try fewer words, another trade, or all sources.</p></div>';
+    }).map((html, i) => i === 4 ? html + INLINE_CTA : html).join("") : '<div class="card"><strong>No open tenders match.</strong><p class="soft" style="margin: 6px 0 0">Try fewer words, another trade, or all sources.</p></div>';
     const pager = [];
     if (r.page > 1) pager.push(`<button class="btn ghost" data-page="${r.page - 1}">← Previous</button>`);
     if (r.pages > 1) pager.push(`<span class="muted" style="font-size: 14px">Page ${r.page} of ${r.pages}</span>`);
@@ -112,6 +142,7 @@
     $("sources").innerHTML = `<button class="chip ${state.source ? "" : "on"}" data-source="">All <small>${s.total.toLocaleString()}</small></button>` +
       s.sources.filter((x) => x.open > 0).map((x) => `<button class="chip" data-source="${x.id}">${DB.esc(x.name)} <small>${x.open.toLocaleString()}</small></button>`).join("");
     document.querySelectorAll("[data-source]").forEach((b) => b.classList.toggle("on", b.dataset.source === state.source));
+    s.sources.forEach((x) => { sourceNames[x.id] = x.name; }); filtSummary();
   });
 
   $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); state.q = $("q").value.trim(); state.page = 1; load(); });

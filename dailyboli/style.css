@@ -35,4 +35,13 @@ button, input, select { font: inherit; }
 .note { padding: 14px 18px; border-radius: 16px; background: var(--tint); color: var(--ink); font-size: 14px; line-height: 1.5; }
 .note.warn { background: #FFF1E7; }
 .err { color: var(--warn); font-size: 14px; }
-@media (max-width: 700px) { .wrap, .top-in, .foot { padding-left: 18px; padding-right: 18px; } .nav .hide-sm { display: none; } }
+@media (max-width: 700px) {
+  .wrap, .top-in, .foot { padding-left: 16px; padding-right: 16px; }
+  .wrap { padding-top: 20px; }
+  .top-in { flex-wrap: nowrap; padding-top: 12px; padding-bottom: 12px; }
+  .nav { gap: 14px; font-size: 14px; } .nav .hide-sm { display: none; }
+  .nav .btn { height: 38px; padding: 0 14px; font-size: 14px; }
+  .brand { font-size: 18px; } .brand i { width: 30px; height: 30px; border-radius: 10px; }
+  .card { padding: 18px; border-radius: 18px; }
+}
+@media (max-width: 360px) { .nav a[data-signin] { display: none; } }
