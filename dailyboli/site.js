@@ -44,7 +44,7 @@ const DB = {
   nice(text) {
     const t = String(text ?? "").trim();
     const letters = t.replace(/[^A-Za-z]/g, "");
-    if (letters.length < 12 || letters.replace(/[^A-Z]/g, "").length / letters.length < 0.75) return t;
+    if (letters.length < 12 || letters.replace(/[^A-Z]/g, "").length / letters.length < 0.6) return t;
     const ACR = new Set("IESCO LESCO PESCO MEPCO FESCO GEPCO HESCO SEPCO QESCO TESCO IESCO KE NHA WAPDA NTDC PSO SNGPL SSGC OGDCL PPL PIA PTCL FBR SBP PAA HIT TMC DHQ THQ BHU RHC PPRA EPADS NIT RFP EOI RFQ ICB NCB GST KV KVA MVA LED CCTV IT PC AC DC UPS ICU CT MRI ICT CDA LDA KDA KMC MCL PHA WASA PDA NUST LUMS IBA AKU QAU FBISE CMH PAF PN GHQ PCSIR NADRA NTN ATL HEC NDMA PDMA UNDP UNICEF WHO WFP USAID GIZ JICA ADB SMBZAN NIH PIMS NICVD JPMC KP AJK GB ISB LHR KHI PSDP ADP SDG BOQ BOT EV CNG LPG HSD POL OEM SS MS GI PVC HDPE UPVC DI RCC TV".split(" "));
     const SMALL = new Set(["a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with", "via", "per", "into", "x"]);
     let first = true;
@@ -53,7 +53,8 @@ const DB = {
       const core = w.replace(/^[("'\[#]+|[)"'.,:;\]]+$/g, "");
       const keep = /\d/.test(core) || /[\/&]/.test(core) || ACR.has(core) || (core.length > 1 && core.length <= 4 && !/[AEIOUY]/.test(core));
       let out;
-      if (core === "X") out = w.replace("X", "x");
+      if (/[a-z]/.test(core) && core !== "x") out = w;   // words already in normal case stay as they are
+      else if (core === "X") out = w.replace("X", "x");
       else if (keep) out = w;
       else {
         const low = w.toLowerCase();
