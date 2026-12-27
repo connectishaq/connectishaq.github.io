@@ -65,7 +65,6 @@ const TIPS = {
   "Bids valid for": "How long your quoted price must stay fixed after closing. If you win in that time, you work at that price.",
   "Procedure": "How bids are sent and judged. One envelope: technical papers and price go together, and the lowest acceptable price usually wins. Two envelopes: technical papers are checked first, and only firms that pass have their prices opened.",
   "Status on the portal": "The label the official site gives this tender, for example in progress or cancelled.",
-  "Found by DailyBoli": "When DailyBoli first saw this tender on the official site.",
 };
 const NEED_TIPS = [
   [/PEC/, "Pakistan Engineering Council licence for construction firms. Categories run from C-A (no limit) down to C-6 (smallest jobs); your category sets the biggest job you may bid for."],
@@ -230,7 +229,6 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
               : f.bid_validity_days ? `${dt("Bids valid for")}<dd>${DB.esc(f.bid_validity_days)} days</dd>` : ""}
             ${f.procedure ? `${dt("Procedure")}<dd>${DB.esc(f.procedure)}</dd>` : ""}
             ${t.status ? `${dt("Status on the portal")}<dd>${DB.esc(t.status)}</dd>` : ""}
-            ${dt("Found by DailyBoli")}<dd>${DB.when(t.first_seen)}</dd>
           </dl>
         </section>
         ${needs ? `<section><h3 style="font-size: 18px; margin-bottom: 8px">What you need to bid</h3>
