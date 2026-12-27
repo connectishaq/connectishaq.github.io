@@ -9,7 +9,7 @@
 <meta property="og:title" content="Transport tenders in Pakistan – open now | DailyBoli"><meta property="og:description" content="Open transport and logistics tenders in Pakistan today: government, NGO and company tenders from PPRA, all provinces and newspapers. Updated every 3 hours. Get them on WhatsApp."><meta property="og:url" content="https://connectishaq.github.io/dailyboli/trades/transport.html"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F4BD8'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=2">
+<link rel="stylesheet" href="../style.css?v=3">
 <style>
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 12px; } .crumbs a { color: var(--soft); }
 .intro { max-width: 760px; font-size: 17px; line-height: 1.6; color: var(--soft); margin: 10px 0 22px; }
@@ -41,7 +41,7 @@
   <div class="grid2">
     <section>
       <div class="list" id="list"><div class="card muted">Loading open tenders…</div></div>
-      <p style="margin: 16px 4px"><a id="all" href="../tenders.html?trade=Transport / Logistics" style="font-weight: 600">See all open tenders, with search and filters →</a></p>
+      <p style="margin: 16px 4px"><a id="all" href="../tenders.html?trade=Transport / Logistics" style="font-weight: 600">Search open tenders by keyword, region and closing date →</a></p>
       <div class="faq"><h2>Questions</h2><h3>Where can I find transport tenders in Pakistan?</h3><p>DailyBoli collects transport and logistics tenders from federal PPRA, PPRA Punjab, Sindh, KP and Balochistan e-procurement portals, AJK and GB PPRA, World Bank projects, NGO and company websites, and tender ads in Dawn, Jang and Express. This page lists the newest ones that are still open.</p><h3>How do I get new transport tenders on WhatsApp?</h3><p>Start the free trial on WhatsApp and pick your trades (up to 6). Every morning by 8 you get only the new tenders for those trades, plus changes to closing dates.</p><h3>Is DailyBoli an official government site?</h3><p>No. DailyBoli is an independent alert service. Every tender links to its official notice: always check the bidding documents there before you bid.</p></div>
     </section>
     <aside class="side">
@@ -53,22 +53,22 @@
   </div>
 </main>
 <footer class="foot"><span>© 2026 DailyBoli · An independent alert service, not affiliated with PPRA or any buyer. Always confirm details on the official page before you bid.</span><span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></span></footer>
-<script src="../site.js?v=3"></script>
+<script src="../site.js?v=4"></script>
 <script>
 (async function () {
   const nice = DB.nice || String;
-  const r = await DB.call("search", {"trade": "Transport / Logistics", "sort": "new", "page": 1});
+  const r = await DB.call("search", {"trade": "Transport / Logistics", "sort": "new", "page": 1, "preview": true}, !!DB.token());
   const items = (r.items || []).slice(0, 20);
   if (r.total) {
     document.getElementById("count").textContent = r.total.toLocaleString() + " open right now.";
-    document.getElementById("all").textContent = "See all " + r.total.toLocaleString() + " open tenders, with search and filters →";
+    if (!r.locked) document.getElementById("all").textContent = "See all " + r.total.toLocaleString() + " open tenders, with search and filters →";
   }
   document.getElementById("list").innerHTML = items.length ? items.map((t) => {
     const left = DB.left(t.closing_date);
     return `<a class="row" href="../t.html?no=${encodeURIComponent(t.tender_no)}"><strong>${DB.esc(nice(t.title))}</strong>
       <span class="meta">${DB.esc(nice(t.organization || ""))} · ${DB.esc(t.source_name)}</span>
       <span class="when"><b class="${left.soon ? "soon" : ""}">${left.text}</b> · closes ${DB.when(t.closing_date, false)}</span></a>`;
-  }).join("") : '<div class="card"><strong>No open tenders right now.</strong><p class="soft" style="margin: 6px 0 0">New ones arrive every 3 hours. Get them on WhatsApp so you don\'t have to check.</p></div>';
+  }).join("") + DB.lockedBlock(r.locked, "transport tenders", "../") : '<div class="card"><strong>No open tenders right now.</strong><p class="soft" style="margin: 6px 0 0">New ones arrive every 3 hours. Get them on WhatsApp so you don\'t have to check.</p></div>';
 })();
 </script>
 </body>

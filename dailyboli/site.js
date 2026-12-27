@@ -64,6 +64,17 @@ const DB = {
       return out;
     }).join("");
   },
+  // What visitors see after the free results: 3 blurred stand-in rows (no real tender in them) and a sign-up box.
+  lockedBlock(locked, what, up = "") {
+    if (!locked) return "";
+    const fake = ["Supply and installation of equipment for district office", "Repair and maintenance works at government building", "Procurement of goods for the financial year 2026-27"];
+    const rows = fake.map((t, i) => `<div class="lk-row" aria-hidden="true"><strong>${t}</strong><span>Department of Works · ${["Punjab", "Sindh", "Federal PPRA"][i]}</span><span>${6 + i * 3} days left · closes Jan 2027</span></div>`).join("");
+    return `<div class="lk"><div class="lk-rows">${rows}</div><div class="lk-box">
+      <strong>${locked.toLocaleString()} more ${DB.esc(what)} open right now</strong>
+      <p>Get every one of them on WhatsApp: only your trades, every morning by 8, with closing-date changes and reminders.</p>
+      <a class="btn" data-join href="${DB.joinLink()}" target="_blank" rel="noopener">Start 7-day free trial</a>
+      <span>Already a customer? <a href="${up}account.html">Sign in</a> to see all of them here.</span></div></div>`;
+  },
   logo: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>',
   // "Bidding documents" link: the official page we read the tender from
   officialName(source) {

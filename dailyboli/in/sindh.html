@@ -9,7 +9,7 @@
 <meta property="og:title" content="Tenders in Sindh – open now | DailyBoli"><meta property="og:description" content="Tenders in Sindh: every open tender from SPPRA / Sindh e-PADS, updated every 3 hours, with closing dates and official links. Get the ones for your trade on WhatsApp."><meta property="og:url" content="https://connectishaq.github.io/dailyboli/in/sindh.html"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F4BD8'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=2">
+<link rel="stylesheet" href="../style.css?v=3">
 <style>
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 12px; } .crumbs a { color: var(--soft); }
 .intro { max-width: 760px; font-size: 17px; line-height: 1.6; color: var(--soft); margin: 10px 0 22px; }
@@ -41,7 +41,7 @@
   <div class="grid2">
     <section>
       <div class="list" id="list"><div class="card muted">Loading open tenders…</div></div>
-      <p style="margin: 16px 4px"><a id="all" href="../tenders.html?source=sindh" style="font-weight: 600">See all open tenders, with search and filters →</a></p>
+      <p style="margin: 16px 4px"><a id="all" href="../tenders.html?source=sindh" style="font-weight: 600">Search open tenders by keyword, region and closing date →</a></p>
       <div class="faq"><h2>Questions</h2><h3>Where are Sindh tenders published?</h3><p>Most are published on SPPRA / Sindh e-PADS. DailyBoli reads them every 3 hours and lists the open ones here, each with a link to the official notice.</p><h3>Can I get only the tenders for my trade?</h3><p>Yes. Start the free trial on WhatsApp and pick up to 6 trades. Every morning by 8 you get only the new tenders for them.</p><h3>Is DailyBoli an official government site?</h3><p>No. DailyBoli is an independent alert service. Always check the bidding documents on the official notice before you bid.</p></div>
     </section>
     <aside class="side">
@@ -53,22 +53,22 @@
   </div>
 </main>
 <footer class="foot"><span>© 2026 DailyBoli · An independent alert service, not affiliated with PPRA or any buyer. Always confirm details on the official page before you bid.</span><span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></span></footer>
-<script src="../site.js?v=3"></script>
+<script src="../site.js?v=4"></script>
 <script>
 (async function () {
   const nice = DB.nice || String;
-  const r = await DB.call("search", {"source": "sindh", "sort": "new", "page": 1});
+  const r = await DB.call("search", {"source": "sindh", "sort": "new", "page": 1, "preview": true}, !!DB.token());
   const items = (r.items || []).slice(0, 20);
   if (r.total) {
     document.getElementById("count").textContent = r.total.toLocaleString() + " open right now.";
-    document.getElementById("all").textContent = "See all " + r.total.toLocaleString() + " open tenders, with search and filters →";
+    if (!r.locked) document.getElementById("all").textContent = "See all " + r.total.toLocaleString() + " open tenders, with search and filters →";
   }
   document.getElementById("list").innerHTML = items.length ? items.map((t) => {
     const left = DB.left(t.closing_date);
     return `<a class="row" href="../t.html?no=${encodeURIComponent(t.tender_no)}"><strong>${DB.esc(nice(t.title))}</strong>
       <span class="meta">${DB.esc(nice(t.organization || ""))} · ${DB.esc(t.source_name)}</span>
       <span class="when"><b class="${left.soon ? "soon" : ""}">${left.text}</b> · closes ${DB.when(t.closing_date, false)}</span></a>`;
-  }).join("") : '<div class="card"><strong>No open tenders right now.</strong><p class="soft" style="margin: 6px 0 0">New ones arrive every 3 hours. Get them on WhatsApp so you don\'t have to check.</p></div>';
+  }).join("") + DB.lockedBlock(r.locked, "tenders in Sindh", "../") : '<div class="card"><strong>No open tenders right now.</strong><p class="soft" style="margin: 6px 0 0">New ones arrive every 3 hours. Get them on WhatsApp so you don\'t have to check.</p></div>';
 })();
 </script>
 </body>
