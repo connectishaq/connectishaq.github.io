@@ -28,14 +28,23 @@
 .find code { font-size: 15px; padding: 8px 12px; border-radius: 10px; background: #FFF; border: 1px solid #F5DFB3; }
 .needs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
 .tag.urgent { background: #FDECEC; color: #C0262D; }
-.tip { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 6px;
-  border-radius: 50%; border: 1px solid #CBD5E1; background: #FFF; color: var(--soft); font: 600 11px/1 Inter, sans-serif;
-  font-style: italic; cursor: pointer; vertical-align: 1px; padding: 0; position: relative; }
+.tip { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 6px; padding: 0;
+  border: 0; border-radius: 6px; background: var(--tint); color: var(--blue); cursor: pointer; vertical-align: -3px; position: relative;
+  transition: background .15s, color .15s, transform .15s; }
 .tip::after { content: ""; position: absolute; inset: -12px; }   /* a bigger target for fingers */
-.tip:hover, .tip[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); }
+.tip:hover { background: #DDE4FF; }
+.tip[aria-expanded="true"] { background: var(--blue); color: #FFF; }
+.tip:active { transform: scale(.92); }
 .tip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.tipbox { position: absolute; z-index: 50; padding: 10px 12px; border-radius: 12px; background: var(--ink, #0F172A); color: #FFF;
-  font-size: 13.5px; line-height: 1.5; box-shadow: 0 8px 24px rgba(15, 23, 42, .18); }
+.tipbox { position: absolute; z-index: 50; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px;
+  background: var(--ink); color: #CBD5E1; font-size: 13.5px; line-height: 1.55; box-shadow: 0 12px 32px rgba(14, 21, 37, .22);
+  border-top: 3px solid var(--blue); animation: tipin .14s ease-out; }
+.tipbox.up { border-top: 0; border-bottom: 3px solid var(--blue); }
+.tipbox strong { color: #FFF; font: 700 14px/1.3 'Plus Jakarta Sans', Inter, sans-serif; letter-spacing: -0.01em; }
+.tipbox i { position: absolute; top: -9px; width: 12px; height: 12px; background: var(--blue); transform: rotate(45deg); border-radius: 2px; z-index: -1; }
+.tipbox.up i { top: auto; bottom: -9px; }
+@keyframes tipin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tipbox { animation: none; } .tip { transition: none; } }
 </style>
 </head>
 <body>
@@ -79,8 +88,9 @@ const NEED_TIPS = [
   [/Samples/, "A sample of the product to send with the bid. Check where and when to deliver it."],
   [/blacklisted/, "A statement on stamp paper that no government office has banned your firm."],
 ];
+const TIP_ICON = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.2" r="1.45" fill="currentColor"/><rect x="6.75" y="6.8" width="2.5" height="6.6" rx="1.25" fill="currentColor"/></svg>`;
 const tipButton = (label, text) =>
-  `<button type="button" class="tip" aria-label="What does ${DB.esc(label)} mean?" data-tip="${DB.esc(text)}">i</button>`;
+  `<button type="button" class="tip" aria-label="What does ${DB.esc(label)} mean?" aria-expanded="false" data-label="${DB.esc(label)}" data-tip="${DB.esc(text)}">${TIP_ICON}</button>`;
 const dt = (label) => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label]) : ""}</dt>`;
 
 // One small box, shown by tapping (phones) or pointing at (computers) an (i)
@@ -95,7 +105,11 @@ const dt = (label) => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label])
   const show = (btn) => {
     if (!box.isConnected) document.body.appendChild(box);
     open = btn;
-    box.textContent = btn.dataset.tip;
+    box.innerHTML = "";
+    const head = document.createElement("strong"), body = document.createElement("span"), arrow = document.createElement("i");
+    head.textContent = btn.dataset.label || "";
+    body.textContent = btn.dataset.tip;
+    box.append(arrow, head, body);
     box.hidden = false;
     btn.setAttribute("aria-describedby", "tipbox");
     btn.setAttribute("aria-expanded", "true");
@@ -103,8 +117,10 @@ const dt = (label) => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label])
     box.style.width = w + "px";
     const left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 12));
     box.style.left = left + window.scrollX + "px";
-    const below = r.bottom + 8 + box.offsetHeight < window.innerHeight;
-    box.style.top = (below ? r.bottom + 8 : r.top - box.offsetHeight - 8) + window.scrollY + "px";
+    const below = r.bottom + 10 + box.offsetHeight < window.innerHeight;
+    box.style.top = (below ? r.bottom + 10 : r.top - box.offsetHeight - 10) + window.scrollY + "px";
+    box.classList.toggle("up", !below);                  // pointer on the side facing the icon
+    arrow.style.left = Math.max(14, Math.min(r.left + r.width / 2 - left - 6, w - 26)) + "px";
   };
   const hide = () => {
     if (!open) return;
