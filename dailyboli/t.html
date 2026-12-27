@@ -26,6 +26,7 @@
 .find { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 16px; background: #FFF7E8; border: 1px solid #F5DFB3; font-size: 15px; line-height: 1.5; }
 .find .copyrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .find code { font-size: 15px; padding: 8px 12px; border-radius: 10px; background: #FFF; border: 1px solid #F5DFB3; }
+.needs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -65,7 +66,9 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
   }
   const t = r.tender, left = DB.left(t.closing_date);
   const title = (DB.nice || String)(t.title), org = (DB.nice || String)(t.organization || "");
-  const f = t.facts || {};
+  const d = t.doc_facts && !t.doc_facts.error ? t.doc_facts : {};   // read from the notice by DailyBoli
+  const f = { ...d, ...(t.facts || {}) };                            // the portal's own figures come first
+  const needs = (d.requirements || []).map((x) => `<li>${DB.esc(x)}</li>`).join("");
   document.title = `${title.length > 70 ? title.slice(0, 67).trim() + "…" : title} – DailyBoli`;
   const closed = new Date(t.closing_date) < new Date();
   const changes = (r.changes || []).map((c) => {
@@ -114,11 +117,16 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
             ${f.questions_until ? `<dt>Questions accepted until</dt><dd>${DB.esc(nice_time(f.questions_until))}</dd>` : ""}
             ${f.bid_security ? `<dt>Bid security</dt><dd>${DB.esc(f.bid_security)}</dd>` : ""}
             ${f.tender_fee ? `<dt>Tender fee</dt><dd>${DB.esc(f.tender_fee)}</dd>` : ""}
-            ${f.bid_validity ? `<dt>Bids valid until</dt><dd>${DB.esc(nice_time(f.bid_validity))}</dd>` : ""}
+            ${f.bid_validity ? `<dt>Bids valid until</dt><dd>${DB.esc(nice_time(f.bid_validity))}</dd>`
+              : f.bid_validity_days ? `<dt>Bids valid for</dt><dd>${DB.esc(f.bid_validity_days)} days</dd>` : ""}
+            ${f.procedure ? `<dt>Procedure</dt><dd>${DB.esc(f.procedure)}</dd>` : ""}
             ${t.status ? `<dt>Status on the portal</dt><dd>${DB.esc(t.status)}</dd>` : ""}
             <dt>Found by DailyBoli</dt><dd>${DB.when(t.first_seen)}</dd>
           </dl>
         </section>
+        ${needs ? `<section><h3 style="font-size: 18px; margin-bottom: 8px">What you need to bid</h3>
+          <ul class="needs">${needs}</ul></section>` : ""}
+        ${d.read_from ? `<p class="soft" style="margin: -8px 0 0; font-size: 13px">Bid security, fee, dates and requirements were read automatically from the ${DB.esc(d.read_from.replace(/ \(.*?\)/g, ""))}. Check the official document before you bid.</p>` : ""}
         ${changes ? `<section><h3 style="font-size: 18px; margin-bottom: 12px">What changed</h3><ul class="steps">${changes}</ul></section>` : ""}
         <p class="note" style="margin: 0">DailyBoli collects public notices. Bidding documents, bid security and the exact submission rules are on the official page: always check there before you bid.</p>
       </article>
