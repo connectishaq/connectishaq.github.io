@@ -28,6 +28,14 @@
 .find code { font-size: 15px; padding: 8px 12px; border-radius: 10px; background: #FFF; border: 1px solid #F5DFB3; }
 .needs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
 .tag.urgent { background: #FDECEC; color: #C0262D; }
+.tip { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 6px;
+  border-radius: 50%; border: 1px solid #CBD5E1; background: #FFF; color: var(--soft); font: 600 11px/1 Inter, sans-serif;
+  font-style: italic; cursor: pointer; vertical-align: 1px; padding: 0; position: relative; }
+.tip::after { content: ""; position: absolute; inset: -12px; }   /* a bigger target for fingers */
+.tip:hover, .tip[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); }
+.tip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.tipbox { position: absolute; z-index: 50; padding: 10px 12px; border-radius: 12px; background: var(--ink, #0F172A); color: #FFF;
+  font-size: 13.5px; line-height: 1.5; box-shadow: 0 8px 24px rgba(15, 23, 42, .18); }
 </style>
 </head>
 <body>
@@ -42,6 +50,91 @@
 
 <script src="site.js?v=4"></script>
 <script>
+// Plain explanations shown by the small (i) next to each fact. Generic: true for any tender.
+const TIPS = {
+  "Reference": "The tender's own number on the official site. Quote it when you ask the department about this tender.",
+  "Advertised": "The day the department published this tender.",
+  "Closing": "The last moment to submit your bid. Late bids are not accepted.",
+  "Estimated cost": "The department's own estimate of what the job will cost. It shows whether the job is your size, and the bid security is often a percentage of it.",
+  "Bids opened": "When the committee opens all the bids, usually in front of the bidders who come. Prices are often read out.",
+  "Pre-bid meeting": "A meeting or site visit before the closing date, where bidders can see the site and ask questions. Usually optional, but worth going to.",
+  "Questions accepted until": "The last date to ask the department to explain anything in the bidding documents.",
+  "Bid security": "Money you deposit with your bid, usually as a pay order or call deposit, to show you are serious. You get it back if you don't win. You can lose it if you win and then back out.",
+  "Tender fee": "The price of the bidding documents. It is usually not refundable.",
+  "Bids valid until": "Your quoted price must stay fixed until this date. If you win before then, you work at that price.",
+  "Bids valid for": "How long your quoted price must stay fixed after closing. If you win in that time, you work at that price.",
+  "Procedure": "How bids are sent and judged. One envelope: technical papers and price go together, and the lowest acceptable price usually wins. Two envelopes: technical papers are checked first, and only firms that pass have their prices opened.",
+  "Status on the portal": "The label the official site gives this tender, for example in progress or cancelled.",
+  "Found by DailyBoli": "When DailyBoli first saw this tender on the official site.",
+};
+const NEED_TIPS = [
+  [/PEC/, "Pakistan Engineering Council licence for construction firms. Categories run from C-A (no limit) down to C-6 (smallest jobs); your category sets the biggest job you may bid for."],
+  [/active taxpayer/i, "Your National Tax Number (NTN) must be on FBR's Active Taxpayers List, which needs last year's income tax return filed."],
+  [/NTN/, "Your National Tax Number from FBR, for income tax."],
+  [/STRN|Sales tax/i, "Sales Tax Registration Number from FBR. Usually needed by firms that supply goods."],
+  [/Revenue (Board|Authority)/, "Registration for the province's sales tax on services (SRB in Sindh, KPRA in KP, PRA in Punjab, BRA in Balochistan). Usually needed for works and services."],
+  [/experience/i, "Proof of earlier work, usually completion certificates or work orders from past jobs."],
+  [/similar work/i, "Proof that you have done this kind of job before, usually completion certificates or work orders."],
+  [/turnover/i, "Your firm's yearly business, usually shown with audited accounts or bank statements."],
+  [/Authorisation/, "A letter from the maker or its official dealer saying you may supply their product in this tender."],
+  [/Samples/, "A sample of the product to send with the bid. Check where and when to deliver it."],
+  [/blacklisted/, "A statement on stamp paper that no government office has banned your firm."],
+];
+const tipButton = (label, text) =>
+  `<button type="button" class="tip" aria-label="What does ${DB.esc(label)} mean?" data-tip="${DB.esc(text)}">i</button>`;
+const dt = (label) => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label]) : ""}</dt>`;
+
+// One small box, shown by tapping (phones) or pointing at (computers) an (i)
+(function tips() {
+  const box = document.createElement("div");
+  box.className = "tipbox";
+  box.setAttribute("role", "tooltip");
+  box.id = "tipbox";
+  box.hidden = true;
+  document.addEventListener("DOMContentLoaded", () => document.body.appendChild(box));
+  let open = null, hoverTimer = null;
+  const show = (btn) => {
+    if (!box.isConnected) document.body.appendChild(box);
+    open = btn;
+    box.textContent = btn.dataset.tip;
+    box.hidden = false;
+    btn.setAttribute("aria-describedby", "tipbox");
+    btn.setAttribute("aria-expanded", "true");
+    const r = btn.getBoundingClientRect(), w = Math.min(300, window.innerWidth - 24);
+    box.style.width = w + "px";
+    const left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 12));
+    box.style.left = left + window.scrollX + "px";
+    const below = r.bottom + 8 + box.offsetHeight < window.innerHeight;
+    box.style.top = (below ? r.bottom + 8 : r.top - box.offsetHeight - 8) + window.scrollY + "px";
+  };
+  const hide = () => {
+    if (!open) return;
+    open.removeAttribute("aria-describedby");
+    open.setAttribute("aria-expanded", "false");
+    open = null;
+    box.hidden = true;
+  };
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tip");
+    if (btn) { open === btn ? hide() : show(btn); return; }
+    if (!box.contains(e.target)) hide();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  window.addEventListener("scroll", hide, { passive: true });
+  window.addEventListener("resize", hide);
+  if (window.matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mouseover", (e) => {
+      const btn = e.target.closest(".tip");
+      if (btn) { clearTimeout(hoverTimer); show(btn); }
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (e.target.closest(".tip")) hoverTimer = setTimeout(hide, 150);
+    });
+  }
+  document.addEventListener("focusin", (e) => { if (e.target.closest && e.target.closest(".tip")) show(e.target.closest(".tip")); });
+  document.addEventListener("focusout", (e) => { if (e.target.closest && e.target.closest(".tip")) hide(); });
+})();
+
 // Portals that have no link to a single tender: the visitor searches there by number.
 const SEARCH_PORTALS = { sindh: "Sindh EPADS", kp: "KP EPADS" };
 const money = (n) => {
@@ -69,7 +162,10 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
   const title = (DB.nice || String)(t.title), org = (DB.nice || String)(t.organization || "");
   const d = t.doc_facts && !t.doc_facts.error ? t.doc_facts : {};   // read from the notice by DailyBoli
   const f = { ...d, ...(t.facts || {}) };                            // the portal's own figures come first
-  const needs = (d.requirements || []).map((x) => `<li>${DB.esc(x)}</li>`).join("");
+  const needs = (d.requirements || []).map((x) => {
+    const tip = NEED_TIPS.find(([re]) => re.test(x));
+    return `<li>${DB.esc(x)}${tip ? tipButton(x, tip[1]) : ""}</li>`;
+  }).join("");
   document.title = `${title.length > 70 ? title.slice(0, 67).trim() + "…" : title} – DailyBoli`;
   const closed = new Date(t.closing_date) < new Date();
   const pkDay = (d) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });   // YYYY-MM-DD in Pakistan
@@ -114,20 +210,20 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
         ${descAdds ? `<section><h3 style="font-size: 18px; margin-bottom: 8px">Details</h3><p class="soft" style="margin: 0; line-height: 1.6">${DB.esc((DB.nice || String)(desc))}</p></section>` : ""}
         <section><h3 style="font-size: 18px; margin-bottom: 12px">Key facts</h3>
           <dl class="facts">
-            <dt>Reference</dt><dd>${DB.esc(t.tender_no)}</dd>
-            ${t.advertised_date ? `<dt>Advertised</dt><dd>${DB.when(t.advertised_date, false)}</dd>` : ""}
-            <dt>Closing</dt><dd>${DB.when(t.closing_date)}</dd>
-            ${f.estimated_cost ? `<dt>Estimated cost</dt><dd>${money(f.estimated_cost)}</dd>` : ""}
-            ${f.bid_opening ? `<dt>Bids opened</dt><dd>${DB.esc(nice_time(f.bid_opening))}</dd>` : ""}
-            ${f.prebid_meeting ? `<dt>Pre-bid meeting</dt><dd>${DB.esc(nice_time(f.prebid_meeting))}</dd>` : ""}
-            ${f.questions_until ? `<dt>Questions accepted until</dt><dd>${DB.esc(nice_time(f.questions_until))}</dd>` : ""}
-            ${f.bid_security ? `<dt>Bid security</dt><dd>${DB.esc(f.bid_security)}</dd>` : ""}
-            ${f.tender_fee ? `<dt>Tender fee</dt><dd>${DB.esc(f.tender_fee)}</dd>` : ""}
-            ${f.bid_validity ? `<dt>Bids valid until</dt><dd>${DB.esc(nice_time(f.bid_validity))}</dd>`
-              : f.bid_validity_days ? `<dt>Bids valid for</dt><dd>${DB.esc(f.bid_validity_days)} days</dd>` : ""}
-            ${f.procedure ? `<dt>Procedure</dt><dd>${DB.esc(f.procedure)}</dd>` : ""}
-            ${t.status ? `<dt>Status on the portal</dt><dd>${DB.esc(t.status)}</dd>` : ""}
-            <dt>Found by DailyBoli</dt><dd>${DB.when(t.first_seen)}</dd>
+            ${dt("Reference")}<dd>${DB.esc(t.tender_no)}</dd>
+            ${t.advertised_date ? `${dt("Advertised")}<dd>${DB.when(t.advertised_date, false)}</dd>` : ""}
+            ${dt("Closing")}<dd>${DB.when(t.closing_date)}</dd>
+            ${f.estimated_cost ? `${dt("Estimated cost")}<dd>${money(f.estimated_cost)}</dd>` : ""}
+            ${f.bid_opening ? `${dt("Bids opened")}<dd>${DB.esc(nice_time(f.bid_opening))}</dd>` : ""}
+            ${f.prebid_meeting ? `${dt("Pre-bid meeting")}<dd>${DB.esc(nice_time(f.prebid_meeting))}</dd>` : ""}
+            ${f.questions_until ? `${dt("Questions accepted until")}<dd>${DB.esc(nice_time(f.questions_until))}</dd>` : ""}
+            ${f.bid_security ? `${dt("Bid security")}<dd>${DB.esc(f.bid_security)}</dd>` : ""}
+            ${f.tender_fee ? `${dt("Tender fee")}<dd>${DB.esc(f.tender_fee)}</dd>` : ""}
+            ${f.bid_validity ? `${dt("Bids valid until")}<dd>${DB.esc(nice_time(f.bid_validity))}</dd>`
+              : f.bid_validity_days ? `${dt("Bids valid for")}<dd>${DB.esc(f.bid_validity_days)} days</dd>` : ""}
+            ${f.procedure ? `${dt("Procedure")}<dd>${DB.esc(f.procedure)}</dd>` : ""}
+            ${t.status ? `${dt("Status on the portal")}<dd>${DB.esc(t.status)}</dd>` : ""}
+            ${dt("Found by DailyBoli")}<dd>${DB.when(t.first_seen)}</dd>
           </dl>
         </section>
         ${needs ? `<section><h3 style="font-size: 18px; margin-bottom: 8px">What you need to bid</h3>
