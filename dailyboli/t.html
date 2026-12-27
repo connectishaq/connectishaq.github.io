@@ -92,7 +92,7 @@ const dt = (label) => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label])
   box.id = "tipbox";
   box.hidden = true;
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(box));
-  let open = null, hoverTimer = null;
+  let open = null, pinned = false, hoverTimer = null;
   const show = (btn) => {
     if (!box.isConnected) document.body.appendChild(box);
     open = btn;
@@ -112,27 +112,31 @@ const dt = (label) => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label])
     open.removeAttribute("aria-describedby");
     open.setAttribute("aria-expanded", "false");
     open = null;
+    pinned = false;
     box.hidden = true;
   };
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".tip");
-    if (btn) { open === btn ? hide() : show(btn); return; }
+    if (btn) {                                   // a tap pins it open; a second tap closes it
+      if (open === btn && pinned) hide();
+      else { clearTimeout(hoverTimer); show(btn); pinned = true; }
+      return;
+    }
     if (!box.contains(e.target)) hide();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
-  window.addEventListener("scroll", hide, { passive: true });
   window.addEventListener("resize", hide);
   if (window.matchMedia("(hover: hover)").matches) {
     document.addEventListener("mouseover", (e) => {
       const btn = e.target.closest(".tip");
-      if (btn) { clearTimeout(hoverTimer); show(btn); }
+      if (btn) { clearTimeout(hoverTimer); if (open !== btn) { pinned = false; show(btn); } }
     });
     document.addEventListener("mouseout", (e) => {
-      if (e.target.closest(".tip")) hoverTimer = setTimeout(hide, 150);
+      if (e.target.closest(".tip") && !pinned) hoverTimer = setTimeout(hide, 150);
     });
   }
   document.addEventListener("focusin", (e) => { if (e.target.closest && e.target.closest(".tip")) show(e.target.closest(".tip")); });
-  document.addEventListener("focusout", (e) => { if (e.target.closest && e.target.closest(".tip")) hide(); });
+  document.addEventListener("focusout", (e) => { if (e.target.closest && e.target.closest(".tip") && !pinned) hide(); });
 })();
 
 // Portals that have no link to a single tender: the visitor searches there by number.
