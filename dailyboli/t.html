@@ -27,6 +27,7 @@
 .find .copyrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .find code { font-size: 15px; padding: 8px 12px; border-radius: 10px; background: #FFF; border: 1px solid #F5DFB3; }
 .needs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
+.tag.urgent { background: #FDECEC; color: #C0262D; }
 </style>
 </head>
 <body>
@@ -47,7 +48,7 @@ const money = (n) => {
   const v = Number(n);
   if (!v) return "";
   if (v >= 1e7) return `Rs ${(v / 1e7).toFixed(2).replace(/\.?0+$/, "")} crore (Rs ${(v / 1e6).toFixed(1).replace(/\.0$/, "")} million)`;
-  if (v >= 1e5) return `Rs ${(v / 1e5).toFixed(2).replace(/\.?0+$/, "")} lakh`;
+  if (v >= 1e5) return `Rs ${(v / 1e5).toFixed(2).replace(/\.?0+$/, "")} lakh (Rs ${v >= 1e6 ? (v / 1e6).toFixed(2).replace(/\.?0+$/, "") + " million" : v.toLocaleString("en-PK")})`;
   return "Rs " + v.toLocaleString("en-PK");
 };
 const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
@@ -71,6 +72,9 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
   const needs = (d.requirements || []).map((x) => `<li>${DB.esc(x)}</li>`).join("");
   document.title = `${title.length > 70 ? title.slice(0, 67).trim() + "…" : title} – DailyBoli`;
   const closed = new Date(t.closing_date) < new Date();
+  const pkDay = (d) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });   // YYYY-MM-DD in Pakistan
+  const closeDay = pkDay(new Date(t.closing_date)), today = pkDay(new Date());
+  const tomorrow = pkDay(new Date(Date.now() + 864e5));
   const changes = (r.changes || []).map((c) => {
     const what = c.field === "closing_date" ? `Closing date changed from ${DB.when(c.old_value)} to ${DB.when(c.new_value)}`
       : c.field === "status" ? `Status changed from “${DB.esc(c.old_value || "–")}” to “${DB.esc(c.new_value || "–")}”`
@@ -90,7 +94,9 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
           ${t.tender_type ? `<span class="tag grey">${DB.esc(t.tender_type)}</span>` : ""}
           ${t.category ? `<span class="tag grey">${DB.esc(t.category)}</span>` : ""}
           ${(r.changes || []).some((c) => c.field === "closing_date") ? `<span class="tag warn">Date changed</span>` : ""}
-          ${closed ? `<span class="tag warn">Closed</span>` : ""}
+          ${closed ? `<span class="tag warn">Closed</span>`
+            : closeDay === today ? `<span class="tag urgent">Closes today</span>`
+            : closeDay === tomorrow ? `<span class="tag warn">Closes tomorrow</span>` : ""}
         </div>
         <div style="display: flex; flex-direction: column; gap: 10px">
           <h1 class="ttl" style="font-size: ${title.length > 140 ? 22 : title.length > 80 ? 26 : 32}px; line-height: 1.25">${DB.esc(title)}</h1>
