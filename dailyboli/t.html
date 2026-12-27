@@ -23,6 +23,9 @@
   .when-sm b { color: var(--blue); } .when-sm b.soon { color: var(--warn); }
   .time { font-size: 40px; }
 }
+.find { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 16px; background: #FFF7E8; border: 1px solid #F5DFB3; font-size: 15px; line-height: 1.5; }
+.find .copyrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.find code { font-size: 15px; padding: 8px 12px; border-radius: 10px; background: #FFF; border: 1px solid #F5DFB3; }
 </style>
 </head>
 <body>
@@ -37,6 +40,21 @@
 
 <script src="site.js?v=4"></script>
 <script>
+// Portals that have no link to a single tender: the visitor searches there by number.
+const SEARCH_PORTALS = { sindh: "Sindh EPADS", kp: "KP EPADS" };
+const money = (n) => {
+  const v = Number(n);
+  if (!v) return "";
+  if (v >= 1e7) return `Rs ${(v / 1e7).toFixed(2).replace(/\.?0+$/, "")} crore (Rs ${(v / 1e6).toFixed(1).replace(/\.0$/, "")} million)`;
+  if (v >= 1e5) return `Rs ${(v / 1e5).toFixed(2).replace(/\.?0+$/, "")} lakh`;
+  return "Rs " + v.toLocaleString("en-PK");
+};
+const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/.exec(String(text));
+  if (!m) return String(text);
+  const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1];
+  return `${+m[3]} ${mon} ${m[1]}${m[4] ? ", " + m[4] : ""}`;
+};
 (async function () {
   const no = new URLSearchParams(location.search).get("no") || "";
   const main = document.getElementById("main");
@@ -47,6 +65,7 @@
   }
   const t = r.tender, left = DB.left(t.closing_date);
   const title = (DB.nice || String)(t.title), org = (DB.nice || String)(t.organization || "");
+  const f = t.facts || {};
   document.title = `${title.length > 70 ? title.slice(0, 67).trim() + "…" : title} – DailyBoli`;
   const closed = new Date(t.closing_date) < new Date();
   const changes = (r.changes || []).map((c) => {
@@ -76,15 +95,26 @@
           <span class="when-sm"><b class="${left.soon ? "soon" : ""}">${left.text}</b> · closes ${DB.when(t.closing_date)} PKT</span>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          ${t.details_url ? `<a class="btn" href="${DB.esc(t.details_url)}" target="_blank" rel="noopener">Open on ${DB.esc(DB.officialName(t.source))} ↗</a>` : ""}
+          ${t.details_url ? `<a class="btn" id="official" href="${DB.esc(t.details_url)}" target="_blank" rel="noopener">Open on ${DB.esc(DB.officialName(t.source))} ↗</a>` : ""}
+          ${t.doc_url ? `<a class="btn ghost" href="${DB.esc(t.doc_url)}" target="_blank" rel="noopener">Tender notice (PDF) ↗</a>` : ""}
           <button class="btn ghost" id="share">Share on WhatsApp</button>
         </div>
+        ${SEARCH_PORTALS[t.source] ? `<div class="find"><strong>How to open it on ${DB.esc(DB.officialName(t.source))}</strong>
+          <span>${SEARCH_PORTALS[t.source]} has no direct link to each tender. Copy the number, then on the portal paste it in <b>Tender No</b> and press <b>Search</b>.</span>
+          <span class="copyrow"><code>${DB.esc(t.tender_no)}</code><button class="btn ghost" type="button" id="copyNo">Copy number</button></span></div>` : ""}
         ${descAdds ? `<section><h3 style="font-size: 18px; margin-bottom: 8px">Details</h3><p class="soft" style="margin: 0; line-height: 1.6">${DB.esc((DB.nice || String)(desc))}</p></section>` : ""}
         <section><h3 style="font-size: 18px; margin-bottom: 12px">Key facts</h3>
           <dl class="facts">
             <dt>Reference</dt><dd>${DB.esc(t.tender_no)}</dd>
             ${t.advertised_date ? `<dt>Advertised</dt><dd>${DB.when(t.advertised_date, false)}</dd>` : ""}
             <dt>Closing</dt><dd>${DB.when(t.closing_date)}</dd>
+            ${f.estimated_cost ? `<dt>Estimated cost</dt><dd>${money(f.estimated_cost)}</dd>` : ""}
+            ${f.bid_opening ? `<dt>Bids opened</dt><dd>${DB.esc(nice_time(f.bid_opening))}</dd>` : ""}
+            ${f.prebid_meeting ? `<dt>Pre-bid meeting</dt><dd>${DB.esc(nice_time(f.prebid_meeting))}</dd>` : ""}
+            ${f.questions_until ? `<dt>Questions accepted until</dt><dd>${DB.esc(nice_time(f.questions_until))}</dd>` : ""}
+            ${f.bid_security ? `<dt>Bid security</dt><dd>${DB.esc(f.bid_security)}</dd>` : ""}
+            ${f.tender_fee ? `<dt>Tender fee</dt><dd>${DB.esc(f.tender_fee)}</dd>` : ""}
+            ${f.bid_validity ? `<dt>Bids valid until</dt><dd>${DB.esc(nice_time(f.bid_validity))}</dd>` : ""}
             ${t.status ? `<dt>Status on the portal</dt><dd>${DB.esc(t.status)}</dd>` : ""}
             <dt>Found by DailyBoli</dt><dd>${DB.when(t.first_seen)}</dd>
           </dl>
@@ -106,6 +136,15 @@
       </aside>
     </div>`;
   document.querySelectorAll("[data-join]").forEach((a) => { a.href = DB.joinLink(); a.target = "_blank"; a.rel = "noopener"; });
+  const copyNo = async () => {
+    try { await navigator.clipboard.writeText(t.tender_no); } catch { /* the number is shown on the page anyway */ }
+    const b = document.getElementById("copyNo");
+    if (b) { b.textContent = "Copied ✓"; setTimeout(() => { b.textContent = "Copy number"; }, 2500); }
+  };
+  if (SEARCH_PORTALS[t.source]) {
+    document.getElementById("copyNo")?.addEventListener("click", copyNo);
+    document.getElementById("official")?.addEventListener("click", copyNo);   // opening the portal also copies the number
+  }
   document.getElementById("share").addEventListener("click", () => {
     const text = `${title}\n${org}\nCloses ${DB.when(t.closing_date)}\n${location.href}`;
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
