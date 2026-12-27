@@ -135,7 +135,10 @@ const dt = (label) => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label])
       if (e.target.closest(".tip") && !pinned) hoverTimer = setTimeout(hide, 150);
     });
   }
-  document.addEventListener("focusin", (e) => { if (e.target.closest && e.target.closest(".tip")) show(e.target.closest(".tip")); });
+  document.addEventListener("focusin", (e) => {   // keyboard users (Tab key); taps and clicks are handled above
+    const btn = e.target.closest && e.target.closest(".tip");
+    if (btn && btn.matches(":focus-visible") && open !== btn) { pinned = false; show(btn); }
+  });
   document.addEventListener("focusout", (e) => { if (e.target.closest && e.target.closest(".tip") && !pinned) hide(); });
 })();
 
