@@ -104,7 +104,7 @@ const short = (v) => (v >= 1e7 ? `Rs ${(v / 1e7).toFixed(2).replace(/\.?0+$/, ""
   box.id = "tipbox";
   box.hidden = true;
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(box));
-  let open = null, pinned = false, hoverTimer = null;
+  let open = null, hoverTimer = null;
   const show = (btn) => {
     if (!box.isConnected) document.body.appendChild(box);
     open = btn;
@@ -135,34 +135,45 @@ const short = (v) => (v >= 1e7 ? `Rs ${(v / 1e7).toFixed(2).replace(/\.?0+$/, ""
     open.removeAttribute("aria-describedby");
     open.setAttribute("aria-expanded", "false");
     open = null;
-    pinned = false;
     box.hidden = true;
   };
+  // Computers (a mouse): the box follows the pointer only. It opens on the (i), stays while the
+  // pointer is on the (i) or the box, and closes as soon as it leaves both. A click never pins it.
+  // Phones (no hover): a tap opens it, a second tap, a tap anywhere else, or scrolling closes it.
+  const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const later = () => { clearTimeout(hoverTimer); hoverTimer = setTimeout(hide, 120); };
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".tip");
-    if (btn) {                                   // a tap pins it open; a second tap closes it
-      if (open === btn && pinned) hide();
-      else { clearTimeout(hoverTimer); show(btn); pinned = true; }
+    if (btn) {
+      if (mouse) { clearTimeout(hoverTimer); if (open !== btn) show(btn); return; }
+      if (open === btn) hide(); else show(btn);
       return;
     }
     if (!box.contains(e.target)) hide();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
   window.addEventListener("resize", hide);
-  if (window.matchMedia("(hover: hover)").matches) {
+  if (mouse) {
     document.addEventListener("mouseover", (e) => {
       const btn = e.target.closest(".tip");
-      if (btn) { clearTimeout(hoverTimer); if (open !== btn) { pinned = false; show(btn); } }
+      if (btn) { clearTimeout(hoverTimer); if (open !== btn) show(btn); }
+      else if (box.contains(e.target)) clearTimeout(hoverTimer);
     });
     document.addEventListener("mouseout", (e) => {
-      if (e.target.closest(".tip") && !pinned) hoverTimer = setTimeout(hide, 150);
+      const to = e.relatedTarget;
+      const inside = (el) => el && (el.closest?.(".tip") === open || box.contains(el));
+      if ((e.target.closest(".tip") || box.contains(e.target)) && !inside(to)) later();
     });
+  } else {
+    window.addEventListener("scroll", hide, { passive: true });
   }
   document.addEventListener("focusin", (e) => {   // keyboard users (Tab key); taps and clicks are handled above
     const btn = e.target.closest && e.target.closest(".tip");
-    if (btn && btn.matches(":focus-visible") && open !== btn) { pinned = false; show(btn); }
+    if (btn && btn.matches(":focus-visible") && open !== btn) show(btn);
   });
-  document.addEventListener("focusout", (e) => { if (e.target.closest && e.target.closest(".tip") && !pinned) hide(); });
+  document.addEventListener("focusout", (e) => {
+    if (e.target.closest && e.target.closest(".tip") === open && open?.matches(":focus-visible")) hide();
+  });
 })();
 
 // Portals that have no link to a single tender: the visitor searches there by number.
