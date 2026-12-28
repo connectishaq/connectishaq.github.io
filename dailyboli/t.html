@@ -36,13 +36,14 @@
 .tip[aria-expanded="true"] { background: var(--blue); color: #FFF; }
 .tip:active { transform: scale(.92); }
 .tip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.tipbox { position: absolute; z-index: 50; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px;
-  background: var(--ink); color: #CBD5E1; font-size: 13.5px; line-height: 1.55; box-shadow: 0 12px 32px rgba(14, 21, 37, .22);
-  border-top: 3px solid var(--blue); animation: tipin .14s ease-out; }
-.tipbox.up { border-top: 0; border-bottom: 3px solid var(--blue); }
-.tipbox strong { color: #FFF; font: 700 14px/1.3 'Plus Jakarta Sans', Inter, sans-serif; letter-spacing: -0.01em; }
-.tipbox i { position: absolute; top: -9px; width: 12px; height: 12px; background: var(--blue); transform: rotate(45deg); border-radius: 2px; z-index: -1; }
-.tipbox.up i { top: auto; bottom: -9px; }
+.tipbox { position: absolute; z-index: 50; display: flex; flex-direction: column; gap: 5px; padding: 13px 15px 14px;
+  border-radius: 12px; background: #FFF; border: 1px solid var(--line); color: var(--soft); font-size: 14px; line-height: 1.55;
+  box-shadow: 0 1px 2px rgba(14, 21, 37, .06), 0 12px 28px -10px rgba(14, 21, 37, .22); animation: tipin .14s ease-out; }
+.tipbox strong { color: var(--blue); font: 700 13px/1.3 'Plus Jakarta Sans', Inter, sans-serif; letter-spacing: .01em; }
+.tipbox em { font-style: normal; margin-top: 4px; padding: 8px 10px; border-radius: 8px; background: var(--tint); color: var(--ink); font-size: 13.5px; }
+.tipbox i { position: absolute; top: -6px; width: 11px; height: 11px; background: #FFF; border-left: 1px solid var(--line); border-top: 1px solid var(--line);
+  transform: rotate(45deg); border-radius: 2px 0 0 0; }
+.tipbox.up i { top: auto; bottom: -6px; transform: rotate(225deg); }
 @keyframes tipin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tipbox { animation: none; } .tip { transition: none; } }
 </style>
@@ -89,9 +90,11 @@ const NEED_TIPS = [
   [/blacklisted/, "A statement on stamp paper that no government office has banned your firm."],
 ];
 const TIP_ICON = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.2" r="1.45" fill="currentColor"/><rect x="6.75" y="6.8" width="2.5" height="6.6" rx="1.25" fill="currentColor"/></svg>`;
-const tipButton = (label, text) =>
-  `<button type="button" class="tip" aria-label="What does ${DB.esc(label)} mean?" aria-expanded="false" data-label="${DB.esc(label)}" data-tip="${DB.esc(text)}">${TIP_ICON}</button>`;
-const dt = (label) => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label]) : ""}</dt>`;
+const tipButton = (label, text, example = "") =>
+  `<button type="button" class="tip" aria-label="What does ${DB.esc(label)} mean?" aria-expanded="false" data-label="${DB.esc(label)}" data-tip="${DB.esc(text)}"${example ? ` data-example="${DB.esc(example)}"` : ""}>${TIP_ICON}</button>`;
+const dt = (label, example = "") => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label], example) : ""}</dt>`;
+const short = (v) => (v >= 1e7 ? `Rs ${(v / 1e7).toFixed(2).replace(/\.?0+$/, "")} crore`
+  : v >= 1e5 ? `Rs ${(v / 1e5).toFixed(2).replace(/\.?0+$/, "")} lakh` : "Rs " + Math.round(v).toLocaleString("en-PK")).replace(/ /g, "\u00a0");
 
 // One small box, shown by tapping (phones) or pointing at (computers) an (i)
 (function tips() {
@@ -110,6 +113,11 @@ const dt = (label) => `<dt>${label}${TIPS[label] ? tipButton(label, TIPS[label])
     head.textContent = btn.dataset.label || "";
     body.textContent = btn.dataset.tip;
     box.append(arrow, head, body);
+    if (btn.dataset.example) {                     // this tender's own figures, worked out
+      const ex = document.createElement("em");
+      ex.textContent = btn.dataset.example;
+      box.append(ex);
+    }
     box.hidden = false;
     btn.setAttribute("aria-describedby", "tipbox");
     btn.setAttribute("aria-expanded", "true");
@@ -184,6 +192,12 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
   const title = (DB.nice || String)(t.title), org = (DB.nice || String)(t.organization || "");
   const d = t.doc_facts && !t.doc_facts.error ? t.doc_facts : {};   // read from the notice by DailyBoli
   const f = { ...d, ...(t.facts || {}) };                            // the portal's own figures come first
+  const est = Number(f.estimated_cost) || 0;
+  const pct = /^(\d+(?:\.\d+)?)%/.exec(String(f.bid_security || ""));
+  const secExample = pct && est ? `On this tender's estimated cost of ${short(est)}, that is about ${short(est * pct[1] / 100)}.` : "";
+  const validTill = f.bid_validity_days && t.closing_date
+    ? new Date(new Date(t.closing_date).getTime() + f.bid_validity_days * 864e5).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Karachi" }) : "";
+  const validExample = validTill ? `Counting from the closing date, your price must hold until about ${validTill}.` : "";
   const needs = (d.requirements || []).map((x) => {
     const tip = NEED_TIPS.find(([re]) => re.test(x));
     return `<li>${DB.esc(x)}${tip ? tipButton(x, tip[1]) : ""}</li>`;
@@ -239,10 +253,10 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
             ${f.bid_opening ? `${dt("Bids opened")}<dd>${DB.esc(nice_time(f.bid_opening))}</dd>` : ""}
             ${f.prebid_meeting ? `${dt("Pre-bid meeting")}<dd>${DB.esc(nice_time(f.prebid_meeting))}</dd>` : ""}
             ${f.questions_until ? `${dt("Questions accepted until")}<dd>${DB.esc(nice_time(f.questions_until))}</dd>` : ""}
-            ${f.bid_security ? `${dt("Bid security")}<dd>${DB.esc(f.bid_security)}</dd>` : ""}
+            ${f.bid_security ? `${dt("Bid security", secExample)}<dd>${DB.esc(f.bid_security)}</dd>` : ""}
             ${f.tender_fee ? `${dt("Tender fee")}<dd>${DB.esc(f.tender_fee)}</dd>` : ""}
             ${f.bid_validity ? `${dt("Bids valid until")}<dd>${DB.esc(nice_time(f.bid_validity))}</dd>`
-              : f.bid_validity_days ? `${dt("Bids valid for")}<dd>${DB.esc(f.bid_validity_days)} days</dd>` : ""}
+              : f.bid_validity_days ? `${dt("Bids valid for", validExample)}<dd>${DB.esc(f.bid_validity_days)} days</dd>` : ""}
             ${f.procedure ? `${dt("Procedure")}<dd>${DB.esc(f.procedure)}</dd>` : ""}
             ${t.status ? `${dt("Status on the portal")}<dd>${DB.esc(t.status)}</dd>` : ""}
           </dl>
