@@ -9,7 +9,7 @@
 <meta property="og:title" content="Cleaning tenders in Pakistan – open now | DailyBoli"><meta property="og:description" content="Open cleaning and janitorial tenders in Pakistan today: government, NGO and company tenders from PPRA, all provinces and newspapers. Updated every 3 hours. Get them on WhatsApp."><meta property="og:url" content="https://connectishaq.github.io/dailyboli/trades/cleaning.html"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F4BD8'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 <style>
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 12px; } .crumbs a { color: var(--soft); }
 .intro { max-width: 760px; font-size: 17px; line-height: 1.6; color: var(--soft); margin: 10px 0 22px; }
@@ -53,7 +53,7 @@
   </div>
 </main>
 <footer class="foot"><span>© 2026 DailyBoli · An independent alert service, not affiliated with PPRA or any buyer. Always confirm details on the official page before you bid.</span><span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></span></footer>
-<script src="../site.js?v=4"></script>
+<script src="../site.js?v=5"></script>
 <script>
 (async function () {
   const nice = DB.nice || String;
@@ -67,7 +67,7 @@
     const left = DB.left(t.closing_date);
     return `<a class="row" href="../t.html?no=${encodeURIComponent(t.tender_no)}"><strong>${DB.esc(nice(t.title))}</strong>
       <span class="meta">${DB.esc(nice(t.organization || ""))} · ${DB.esc(t.source_name)}</span>
-      <span class="when"><b class="${left.soon ? "soon" : ""}">${left.text}</b> · closes ${DB.when(t.closing_date, false)}</span></a>`;
+      <span class="when"><b class="${left.soon ? "soon" : ""}">${left.text}</b> · closes ${DB.when(t.closing_date, false)}</span>${DB.keyFacts(t)}</a>`;
   }).join("") + DB.lockedBlock(r.locked, "cleaning tenders", "../") : '<div class="card"><strong>No open tenders right now.</strong><p class="soft" style="margin: 6px 0 0">New ones arrive every 3 hours. Get them on WhatsApp so you don\'t have to check.</p></div>';
 })();
 </script>

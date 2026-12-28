@@ -64,6 +64,25 @@ const DB = {
       return out;
     }).join("");
   },
+  // Rupees the way people say them: Rs 50 lakh, Rs 2.5 crore, Rs 3,000
+  rupees(v) {
+    if (!v) return "";
+    const short = (x) => String(Number(x.toFixed(2)));
+    if (v >= 1e7) return `Rs ${short(v / 1e7)} crore`;
+    if (v >= 1e5) return `Rs ${short(v / 1e5)} lakh`;
+    return "Rs " + Math.round(v).toLocaleString("en-US");
+  },
+  // One quiet line on a result card: estimated cost, bid security, tender fee (whatever is known)
+  keyFacts(t) {
+    const k = t.key || {}, bits = [];
+    if (k.cost) bits.push(["Est. cost", DB.rupees(k.cost)]);
+    // "Rs 600,000 (2%)" → "Rs 6 lakh (2%)"; wording like "2% of the bid amount" stays as it is
+    const say = (v) => String(v).replace(/^Rs\s*([\d,]+)/, (m, n) => DB.rupees(Number(n.replace(/,/g, ""))) || m);
+    if (k.bid_security) bits.push(["Bid security", say(k.bid_security)]);
+    if (k.fee) bits.push(["Fee", say(k.fee)]);
+    if (!bits.length) return "";
+    return `<span class="kf">${bits.map(([l, v]) => `<span><em>${l}</em> ${DB.esc(v)}</span>`).join("")}</span>`;
+  },
   // What visitors see after the free results: 3 blurred stand-in rows (no real tender in them) and a sign-up box.
   lockedBlock(locked, what, up = "") {
     if (!locked) return "";

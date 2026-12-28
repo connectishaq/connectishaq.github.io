@@ -7,7 +7,7 @@
 <meta name="description" content="Search every open government, NGO and company tender in Pakistan: federal PPRA, Punjab, Sindh, KP, Balochistan, AJK, GB, World Bank and newspapers. Updated every 3 hours.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F4BD8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <style>
 .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
 .side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 18px; }
@@ -87,7 +87,7 @@
 
 <footer class="foot"><span>© 2026 DailyBoli · An independent alert service, not affiliated with PPRA or any buyer. Always confirm details on the official page before you bid.</span><span><a href="trades/">Tenders by trade</a> · <a href="in/punjab.html">By region</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
 
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 <script>
 (function () {
   const params = new URLSearchParams(location.search);
@@ -127,6 +127,7 @@
         <strong>${DB.esc((DB.nice || String)(t.title))}</strong><span class="left ${left.soon ? "soon" : ""}">${left.text}</span>
         <span class="meta">${DB.esc((DB.nice || String)(t.organization || ""))}</span><span class="close">Closes ${DB.when(t.closing_date, false)}</span>
         <span class="meta"><span class="tag grey">${DB.esc(t.source_name)}</span> ${t.tender_type ? `<span class="tag grey">${DB.esc(t.tender_type)}</span>` : ""}</span>
+        ${DB.keyFacts(t)}
       </a>`;
     }).map((html, i) => i === 4 && !r.locked ? html + INLINE_CTA : html).join("") + DB.lockedBlock(r.locked, "matching tenders") : '<div class="card"><strong>No open tenders match.</strong><p class="soft" style="margin: 6px 0 0">Try fewer words, another trade, or all sources.</p></div>';
     const pager = [];
