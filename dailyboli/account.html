@@ -39,6 +39,8 @@
 <script>
 (function () {
   const main = document.getElementById("main");
+  // ?next=today: after signing in, go back to the daily list
+  const NEXT = new URLSearchParams(location.search).get("next") === "today" ? "today.html" : "";
   let phone = "";
 
   // ---------- sign in
@@ -97,7 +99,7 @@
       const btn = document.getElementById("go"); btn.disabled = true;
       const r = await DB.call("verify_code", { phone, code: code.value.trim() });
       btn.disabled = false;
-      if (r.ok && r.token) { DB.saveToken(r.token, r.expires); return account(); }
+      if (r.ok && r.token) { DB.saveToken(r.token, r.expires); return NEXT ? (location.href = NEXT) : account(); }
       document.getElementById("msg").textContent = r.error === "too_many" ? "Too many wrong codes. Wait 15 minutes, then ask for a new one." : "That code isn't right, or it has expired.";
     });
   }
@@ -215,7 +217,7 @@
 
   function wireJoin() { document.querySelectorAll("[data-join]").forEach((a) => { a.href = DB.joinLink(a.dataset.join || "JOIN"); a.target = "_blank"; a.rel = "noopener"; }); }
 
-  if (DB.token()) account(); else stepNumber();
+  if (DB.token() && NEXT) location.href = NEXT; else if (DB.token()) account(); else stepNumber();
 })();
 </script>
 </body>
