@@ -143,6 +143,12 @@
           <div id="tmsg" style="font-size: 14px"></div>
         </section>
         <section class="card wide" style="display: flex; flex-direction: column; gap: 14px">
+          <div><strong>Biggest job you can take on</strong>
+          <p class="soft" style="margin: 6px 0 0; font-size: 14px">We leave out tenders whose estimated cost is above this. Many notices don't give a cost: those still come to you, so you don't miss anything.</p></div>
+          <div class="trades" id="sizes"></div>
+          <div id="smsg" style="font-size: 14px"></div>
+        </section>
+        <section class="card wide" style="display: flex; flex-direction: column; gap: 14px">
           <strong>${ended ? "Turn your alerts back on" : "Pay for your next month or year"}</strong>
           <div class="pay">
             <span class="muted">Monthly</span><span><b>Rs ${r.prices.month.toLocaleString()}</b> / month</span>
@@ -178,6 +184,22 @@
       document.getElementById("tmsg").innerHTML = s.ok ? `<span style="color: var(--ok)">Saved. Tomorrow's alert will use these trades.</span>`
         : `<span class="err">${s.error === "pick_one" ? "Pick at least one trade." : "Couldn't save. Please try again."}</span>`;
       if (!s.ok) save.disabled = false;
+    });
+    const sizes = document.getElementById("sizes");
+    let size = c.max_cost || 0;
+    const sizeName = (v) => !v ? "Any size" : v >= 1e7 ? `Up to Rs ${v / 1e7} crore` : `Up to Rs ${v / 1e5} lakh`;
+    function drawSizes() {
+      sizes.innerHTML = (r.sizes || []).map((v) => `<button class="chip ${v === size ? "on" : ""}" data-size="${v}" aria-pressed="${v === size}">${v === size ? "✓ " : ""}${sizeName(v)}</button>`).join("");
+    }
+    drawSizes();
+    sizes.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-size]"); if (!b) return;
+      const want = Number(b.dataset.size), msg = document.getElementById("smsg");
+      if (want === size) return;
+      const before = size; size = want; drawSizes(); msg.textContent = "Saving…";
+      const s = await DB.call("set_max_cost", { max_cost: want }, true);
+      if (s.ok) msg.innerHTML = `<span style="color: var(--ok)">Saved. ${want ? `Tomorrow's alert leaves out tenders over ${sizeName(want).replace("Up to ", "")}.` : "You'll get every tender in your trades."}</span>`;
+      else { size = before; drawSizes(); msg.innerHTML = `<span class="err">Couldn't save. Please try again.</span>`; }
     });
     document.getElementById("alerts").addEventListener("click", async (e) => {
       const btn = e.currentTarget, want = !btn.classList.contains("on");
