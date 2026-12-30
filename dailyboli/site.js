@@ -106,6 +106,5 @@ const DB = {
 // Every page: WhatsApp links get the right number, and the header shows "My account" when signed in.
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-join]").forEach((a) => { a.href = DB.joinLink(a.dataset.join || "JOIN"); a.target = "_blank"; a.rel = "noopener"; });
-  document.querySelectorAll(".brand i").forEach((i) => { i.innerHTML = DB.logo; });
   if (DB.token()) document.querySelectorAll("[data-signin]").forEach((a) => { a.textContent = "My account"; });
 });
