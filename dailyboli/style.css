@@ -29,6 +29,12 @@ button, input, select { font: inherit; }
 .chip small { opacity: .7; font-size: 12px; }
 .field { height: 48px; border: 1px solid #D5DCE8; border-radius: 14px; padding: 0 14px; background: #FFF; color: var(--ink); width: 100%; }
 .field:focus { outline: 2px solid var(--tint); border-color: var(--blue); }
+select.field { -webkit-appearance: none; -moz-appearance: none; appearance: none; cursor: pointer; padding: 0 44px 0 16px; font-size: 15px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+  background: #FFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 16px 16px;
+  transition: border-color .15s, box-shadow .15s; }
+select.field:hover { border-color: #B7C2D6; }
+select.field:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,75,216,.16); }
+select.field::-ms-expand { display: none; }
 .tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--blue); font-weight: 600; font-size: 12px; }
 .tag.warn { background: #FFF1E7; color: var(--warn); }
 .tag.grey { background: #F1F5F9; color: var(--soft); }
