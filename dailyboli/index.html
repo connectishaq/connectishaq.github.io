@@ -29,6 +29,18 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 nav[aria-label="Main"] a { transition: background .15s, color .15s; }
 nav[aria-label="Main"] a:hover, nav[aria-label="Main"] a:focus-visible { background: #EEF2FF; color: #2F4BD8 !important; }
+.src-marquee { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.src-track { display: flex; width: max-content; animation: src-scroll 45s linear infinite; }
+.src-marquee:hover .src-track { animation-play-state: paused; }
+.src-group { display: flex; flex: none; }
+.src-item { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; font-size: 15px; font-weight: 600; color: #1E293B; white-space: nowrap; }
+.src-item::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #2F4BD8; opacity: .45; }
+@keyframes src-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .src-track { animation: none; width: auto; justify-content: center; }
+  .src-group { flex-wrap: wrap; justify-content: center; row-gap: 10px; padding: 0 24px; }
+  .src-group[aria-hidden] { display: none; }
+}
 </style>
 
 <style>
@@ -88,7 +100,7 @@ nav[aria-label="Main"] a:hover, nav[aria-label="Main"] a:focus-visible { backgro
 </div>
 </div>
 </div>
-<section aria-label="Sources" style="border-top: 1px solid #E5E9F2; border-bottom: 1px solid #E5E9F2; background: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 44px; font-size: 15px; color: #64748B"><span>Reading every 3 hours from</span><span id="src-strip" style="display:contents"><strong style="color: #1E293B; font-weight: 600">Federal PPRA</strong><strong style="color: #1E293B; font-weight: 600">All provinces</strong><strong style="color: #1E293B; font-weight: 600">AJK and GB</strong><strong style="color: #1E293B; font-weight: 600">NGOs and companies</strong></span></div></section>
+<section aria-label="Sources" style="border-top: 1px solid #E5E9F2; border-bottom: 1px solid #E5E9F2; background: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 28px 0 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center"><span style="font-size: 14px; color: #64748B; padding: 0 24px">Reading every 3 hours from</span><div class="src-marquee"><div class="src-track" id="src-track"><div class="src-group"><span class="src-item">Federal PPRA</span><span class="src-item">Sindh</span><span class="src-item">Punjab</span><span class="src-item">Khyber Pakhtunkhwa</span><span class="src-item">Balochistan</span><span class="src-item">Azad Kashmir</span><span class="src-item">Gilgit-Baltistan</span><span class="src-item">World Bank</span><span class="src-item">NGOs &amp; companies</span><span class="src-item">Newspapers</span></div><div class="src-group" aria-hidden="true"><span class="src-item">Federal PPRA</span><span class="src-item">Sindh</span><span class="src-item">Punjab</span><span class="src-item">Khyber Pakhtunkhwa</span><span class="src-item">Balochistan</span><span class="src-item">Azad Kashmir</span><span class="src-item">Gilgit-Baltistan</span><span class="src-item">World Bank</span><span class="src-item">NGOs &amp; companies</span><span class="src-item">Newspapers</span></div></div></div><span id="src-total" style="font-size: 15px; font-weight: 700; color: #2F4BD8; padding: 0 24px; min-height: 1.4em"></span></div></section>
 <section id="how" style="position: relative; background: #FFFFFF">
 <div class="sec" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
@@ -259,13 +271,17 @@ nav[aria-label="Main"] a:hover, nav[aria-label="Main"] a:focus-visible { backgro
   });
   drawTrades(); drawRows();
 
-  // live sources strip
+  // live sources strip: names scroll in a loop (two copies, so it never jumps), count underneath
   DB.call("stats").then((s) => {
     if (!s.sources) return;
-    const strong = (t) => `<strong style="color: #1E293B; font-weight: 600">${t}</strong>`;
     const shown = s.sources.filter((x) => x.open > 0);
-    document.getElementById("src-strip").innerHTML = shown.map((x) => strong(DB.esc(x.name)) ).join("") +
-      `<span style="color: #2F4BD8; font-weight: 700">${s.total.toLocaleString()} open today</span>`;
+    if (shown.length) {
+      let items = shown.map((x) => `<span class="src-item">${DB.esc(x.name)}</span>`).join("");
+      if (shown.length < 8) items = items + items;          // keep each copy wider than the screen
+      document.getElementById("src-track").innerHTML =
+        `<div class="src-group">${items}</div><div class="src-group" aria-hidden="true">${items}</div>`;
+    }
+    document.getElementById("src-total").textContent = `${s.total.toLocaleString()} open today`;
   });
 
   // pricing: what one won contract covers
