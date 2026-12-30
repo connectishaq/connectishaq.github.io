@@ -47,6 +47,9 @@
 .tipbox i { position: absolute; top: -6px; width: 11px; height: 11px; background: #FFF; border-left: 1px solid var(--line); border-top: 1px solid var(--line);
   transform: rotate(45deg); border-radius: 2px 0 0 0; }
 .tipbox.up i { top: auto; bottom: -6px; transform: rotate(225deg); }
+.cancel-note { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 14px; background: #FEF2F2; border: 1px solid #FECACA; color: #7F1D1D; font-size: 14.5px; line-height: 1.55; }
+.cancel-note strong { font-size: 15.5px; color: #B91C1C; }
+.cancel-note a { color: #B91C1C; font-weight: 600; }
 .tipbox[hidden] { display: none; }
 @keyframes tipin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tipbox { animation: none; } .tip { transition: none; } }
@@ -239,6 +242,8 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
   }).join("");
   document.title = `${title.length > 70 ? title.slice(0, 67).trim() + "…" : title} – DailyBoli`;
   const closed = new Date(t.closing_date) < new Date();
+  const cancelled = /^\s*(cancel|withdraw|annul)/i.test(t.status || "");
+  const again = (t.title || "").split(/\s+/).slice(0, 5).join(" ");   // to find a notice put out again
   const pkDay = (d) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });   // YYYY-MM-DD in Pakistan
   const closeDay = pkDay(new Date(t.closing_date)), today = pkDay(new Date());
   const tomorrow = pkDay(new Date(Date.now() + 864e5));
@@ -261,14 +266,15 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
           ${t.tender_type ? `<span class="tag grey">${DB.esc(t.tender_type)}</span>` : ""}
           ${t.category ? `<span class="tag grey">${DB.esc(t.category)}</span>` : ""}
           ${(r.changes || []).some((c) => c.field === "closing_date") ? `<span class="tag warn">Date changed</span>` : ""}
-          ${closed ? `<span class="tag warn">Closed</span>`
+          ${cancelled ? `<span class="tag urgent">Cancelled</span>` : closed ? `<span class="tag warn">Closed</span>`
             : closeDay === today ? `<span class="tag urgent">Closes today</span>`
             : closeDay === tomorrow ? `<span class="tag warn">Closes tomorrow</span>` : ""}
         </div>
+        ${cancelled ? `<div class="cancel-note" role="status"><strong>This tender was cancelled</strong><span>The department cancelled it on the portal${t.status.length > 12 ? ` (“${DB.esc(t.status)}”)` : ""}. Don't bid on it. Departments often put the same work out again with a new number: <a href="tenders.html?q=${encodeURIComponent(again)}">look for it in open tenders</a>.</span></div>` : ""}
         <div style="display: flex; flex-direction: column; gap: 10px">
           <h1 class="ttl" style="font-size: ${title.length > 140 ? 22 : title.length > 80 ? 26 : 32}px; line-height: 1.25">${DB.esc(title)}</h1>
           <span class="soft" style="font-size: 16px">${DB.esc(org)}</span>
-          <span class="when-sm"><b class="${left.soon ? "soon" : ""}">${left.text}</b> · closes ${DB.when(t.closing_date)} PKT</span>
+          ${cancelled ? "" : `<span class="when-sm"><b class="${left.soon ? "soon" : ""}">${left.text}</b> · closes ${DB.when(t.closing_date)} PKT</span>`}
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
           ${t.details_url ? `<a class="btn" id="official" href="${DB.esc(t.details_url)}" target="_blank" rel="noopener">Open on ${DB.esc(DB.officialName(t.source))} ↗</a>` : ""}
@@ -304,8 +310,8 @@ const nice_time = (text) => {   // "2026-12-31 11:30" -> "31 Dec 2026, 11:30"
       </article>
       <aside style="display: flex; flex-direction: column; gap: 16px">
         <div class="card" style="display: flex; flex-direction: column; gap: 8px">
-          <span class="muted" style="font-size: 14px">Time left to bid</span>
-          <span class="time ${left.soon ? "soon" : ""}">${left.text.replace(" left", "")}</span>
+          <span class="muted" style="font-size: 14px">${cancelled ? "Bidding" : "Time left to bid"}</span>
+          <span class="time ${cancelled || left.soon ? "soon" : ""}">${cancelled ? "Cancelled" : left.text.replace(" left", "")}</span>
           <span class="soft" style="font-size: 14px">Closes ${DB.when(t.closing_date)} PKT</span>
         </div>
         <div class="card" style="background: var(--ink); color: #FFF; border: 0; display: flex; flex-direction: column; gap: 10px">
