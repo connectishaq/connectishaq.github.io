@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/dailyboli/apple-touch-icon.png">
 <meta name="theme-color" content="#2F4BD8">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=8">
+<link rel="stylesheet" href="../style.css?v=9">
 <style>
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 12px; } .crumbs a { color: var(--soft); }
 .intro { max-width: 760px; font-size: 17px; line-height: 1.6; color: var(--soft); margin: 10px 0 22px; }
@@ -72,7 +72,7 @@
 </div>
 <div class="pf-big" aria-hidden="true"><svg viewBox="0 0 1760 2106" aria-hidden="true"><path fill="#FFFFFF" d="M 214 10 L 1236 86 C 1500 140 1715 300 1712 560 C 1709 735 1625 870 1530 952 Q 1508 970 1484 954 L 196 88 Q 170 70 177 44 Q 186 10 214 10 Z"/><path fill="#FFFFFF" d="M 214 2096 L 1236 2020 C 1500 1966 1715 1806 1712 1546 C 1709 1371 1625 1236 1530 1154 Q 1508 1136 1484 1152 L 196 2018 Q 170 2036 177 2062 Q 186 2096 214 2096 Z"/><path fill="#8FA2FF" d="M 140 293 L 1203 1022 Q 1223 1037 1223 1053 Q 1223 1069 1203 1084 L 140 1813 Q 115 1830 94 1817 Q 75 1805 75 1782 L 75 1400 L 555 1071 Q 566 1062 566 1053 Q 566 1044 555 1035 L 75 706 L 75 324 Q 75 301 94 289 Q 115 276 140 293 Z"/></svg><span><span class="pf-d">Daily</span>Boli</span></div>
 </footer>
-<script src="../site.js?v=6"></script>
+<script src="../site.js?v=7"></script>
 <script>
 (async function () {
   const nice = DB.nice || String;
@@ -85,7 +85,7 @@
   document.getElementById("list").innerHTML = items.length ? items.map((t) => {
     const left = DB.left(t.closing_date);
     return `<a class="row" href="../t.html?no=${encodeURIComponent(t.tender_no)}"><strong>${DB.esc(nice(t.title))}</strong>
-      <span class="meta">${DB.esc(nice(t.organization || ""))} · ${DB.esc(t.source_name)}</span>
+      <span class="meta">${DB.esc(nice(t.organization || ""))} · ${DB.esc(t.source_name)} ${DB.flagTag(t)}</span>
       <span class="when"><b class="${left.soon ? "soon" : ""}">${left.text}</b> · closes ${DB.when(t.closing_date, false)}</span>${DB.keyFacts(t)}</a>`;
   }).join("") + DB.lockedBlock(r.locked, "networking tenders", "../") : '<div class="card"><strong>No open tenders right now.</strong><p class="soft" style="margin: 6px 0 0">New ones arrive every 3 hours. Get them on WhatsApp so you don\'t have to check.</p></div>';
 })();

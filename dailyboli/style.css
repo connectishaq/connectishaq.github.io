@@ -42,6 +42,7 @@ select.field::-ms-expand { display: none; }
 .tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--blue); font-weight: 600; font-size: 12px; }
 .tag.warn { background: #FFF1E7; color: var(--warn); }
 .tag.grey { background: #F1F5F9; color: var(--soft); }
+.tag.flag { background: #FEF3C7; color: #92400E; }
 .foot { max-width: 1200px; margin: 0 auto; padding: 32px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
 .foot a { color: var(--muted); }
 .note { padding: 14px 18px; border-radius: 16px; background: var(--tint); color: var(--ink); font-size: 14px; line-height: 1.5; }

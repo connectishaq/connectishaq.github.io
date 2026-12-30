@@ -73,6 +73,9 @@ const DB = {
     return "Rs " + Math.round(v).toLocaleString("en-US");
   },
   // One quiet line on a result card: estimated cost, bid security, tender fee (whatever is known)
+  // Punjab PPRA marks some tenders "Violated Tender[Rule ...]": still open, but flagged for breaking a rule
+  flagged(t) { return /^\s*violated/i.test((t && t.status) || ""); },
+  flagTag(t) { return DB.flagged(t) ? `<span class="tag flag" title="Punjab PPRA flagged this tender for breaking a procurement rule">Flagged by PPRA</span>` : ""; },
   keyFacts(t) {
     const k = t.key || {}, bits = [];
     if (k.cost) bits.push(["Est. cost", DB.rupees(k.cost)]);
