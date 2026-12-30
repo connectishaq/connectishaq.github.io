@@ -145,15 +145,17 @@ const short = (v) => (v >= 1e7 ? `Rs ${(v / 1e7).toFixed(2).replace(/\.?0+$/, ""
     open = null;
     box.hidden = true;
   };
-  // Computers (a mouse): the box follows the pointer only. It opens on the (i), stays while the
-  // pointer is on the (i) or the box, and closes as soon as it leaves both. A click never pins it.
-  // Phones (no hover): a tap opens it, a second tap, a tap anywhere else, or scrolling closes it.
-  const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // A mouse: the box follows the pointer only. It opens on the (i), stays while the pointer is on
+  // the (i) or the box, and closes as soon as it leaves both. A click never pins it.
+  // A finger or pen: a tap opens it; a second tap, a tap anywhere else, or scrolling closes it.
+  // Each event says which it came from, so laptops with a touch screen work both ways.
+  let lastPointer = "mouse";
+  document.addEventListener("pointerdown", (e) => { lastPointer = e.pointerType || "mouse"; }, true);
   const later = () => { clearTimeout(hoverTimer); hoverTimer = setTimeout(hide, 120); };
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".tip");
     if (btn) {
-      if (mouse) { clearTimeout(hoverTimer); if (open !== btn) show(btn); return; }
+      if (lastPointer === "mouse") { clearTimeout(hoverTimer); if (open !== btn) show(btn); return; }
       if (open === btn) hide(); else show(btn);
       return;
     }
@@ -161,20 +163,21 @@ const short = (v) => (v >= 1e7 ? `Rs ${(v / 1e7).toFixed(2).replace(/\.?0+$/, ""
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
   window.addEventListener("resize", hide);
-  if (mouse) {
-    document.addEventListener("mouseover", (e) => {
-      const btn = e.target.closest(".tip");
-      if (btn) { clearTimeout(hoverTimer); if (open !== btn) show(btn); }
-      else if (box.contains(e.target)) clearTimeout(hoverTimer);
-    });
-    document.addEventListener("mouseout", (e) => {
-      const to = e.relatedTarget;
-      const inside = (el) => el && (el.closest?.(".tip") === open || box.contains(el));
-      if ((e.target.closest(".tip") || box.contains(e.target)) && !inside(to)) later();
-    });
-  } else {
-    window.addEventListener("scroll", hide, { passive: true });
-  }
+  document.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const btn = e.target.closest(".tip");
+    if (btn) { clearTimeout(hoverTimer); if (open !== btn) show(btn); }
+    else if (box.contains(e.target)) clearTimeout(hoverTimer);
+    else if (open) later();                       // the pointer is somewhere else: close
+  });
+  document.addEventListener("pointerout", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const to = e.relatedTarget;
+    const inside = (el) => el && (el.closest?.(".tip") === open || box.contains(el));
+    if ((e.target.closest(".tip") || box.contains(e.target)) && !inside(to)) later();
+  });
+  document.addEventListener("mouseleave", () => { if (open && lastPointer === "mouse") later(); });
+  window.addEventListener("scroll", () => { if (lastPointer !== "mouse") hide(); }, { passive: true });
   document.addEventListener("focusin", (e) => {   // keyboard users (Tab key); taps and clicks are handled above
     const btn = e.target.closest && e.target.closest(".tip");
     if (btn && btn.matches(":focus-visible") && open !== btn) show(btn);
