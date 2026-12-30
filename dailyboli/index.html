@@ -19,7 +19,13 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 @keyframes tb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes tb-ring{0%{transform:translate(-50%,-50%) scale(.4);opacity:.55}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
 @keyframes tb-up{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
-@keyframes tb-scan{0%,100%{top:8%}50%{top:84%}}
+.tb-scanline{position:absolute;left:0;right:0;top:-6px;height:2px;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#2F4BD8 20%,#2F4BD8 80%,transparent);box-shadow:0 0 14px 3px rgba(47,75,216,.28);animation:tb-scan 5s ease-in-out infinite}
+.tb-scanline::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:34px;background:linear-gradient(to top,rgba(47,75,216,.10),transparent)}
+@keyframes tb-scan{0%{top:-6px;opacity:0}6%{opacity:.9}44%{opacity:.9}50%{top:100%;opacity:0}100%{top:100%;opacity:0}}
+.tb-chip1{animation:tb-chip 5s ease-in-out infinite}
+.tb-chip2{animation:tb-chip2 5s ease-in-out infinite}
+@keyframes tb-chip{0%,10%,26%,100%{box-shadow:0 0 0 0 rgba(47,75,216,0)}17%{box-shadow:0 0 0 4px rgba(47,75,216,.28)}}
+@keyframes tb-chip2{0%,20%,36%,100%{box-shadow:0 0 0 0 rgba(47,75,216,0)}27%{box-shadow:0 0 0 4px rgba(47,75,216,.28)}}
 @keyframes tb-in1{0%,8%{opacity:0;transform:translateX(-24px)}14%,92%{opacity:1;transform:translateX(0)}100%{opacity:0}}
 @keyframes tb-in2{0%,28%{opacity:0;transform:translateX(-24px)}34%,92%{opacity:1;transform:translateX(0)}100%{opacity:0}}
 @keyframes tb-in3{0%,48%{opacity:0;transform:translateX(-24px)}54%,92%{opacity:1;transform:translateX(0)}100%{opacity:0}}
@@ -136,11 +142,11 @@ nav[aria-label="Main"] a:hover, nav[aria-label="Main"] a:focus-visible { backgro
 </div>
 
 <div class="how-p" style="flex: 1 1 280px; min-width: 0; position: relative; height: 420px; border-radius: 28px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<div style="position: absolute; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, transparent, #2F4BD8, transparent); box-shadow: 0 0 20px 4px rgba(47,75,216,0.35); animation: tb-scan 4s ease-in-out infinite"></div>
-<div style="position: relative; width: 78%; background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 50px rgba(47,75,216,0.16)">
+<div style="position: relative; width: 78%; background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 50px rgba(47,75,216,0.16); overflow: hidden">
+<div class="tb-scanline" aria-hidden="true"></div>
 <span style="font-size: 13px; font-weight: 700; color: #2F4BD8">Your filter</span>
-<span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 6px 12px; border-radius: 999px; background: #0E1525; color: #FFFFFF; font-weight: 600">Printing</span><span style="padding: 6px 12px; border-radius: 999px; background: #0E1525; color: #FFFFFF; font-weight: 600">Stationery</span></span>
-<span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="padding: 6px 12px; border-radius: 999px; background: #EEF2FF; color: #2F4BD8; font-weight: 600">All of Pakistan</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span class="tb-chip1" style="padding: 6px 12px; border-radius: 999px; background: #0E1525; color: #FFFFFF; font-weight: 600">Printing</span><span class="tb-chip1" style="padding: 6px 12px; border-radius: 999px; background: #0E1525; color: #FFFFFF; font-weight: 600">Stationery</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span class="tb-chip2" style="padding: 6px 12px; border-radius: 999px; background: #EEF2FF; color: #2F4BD8; font-weight: 600">All of Pakistan</span></span>
 <span style="font-size: 12px; line-height: 1.45; color: #64748B">We read every notice and match it to your trade, even ones filed under “Miscellaneous”.</span>
 </div>
 <span style="position: absolute; left: 20px; bottom: 34px; font-size: 13px; font-weight: 700; color: #0E1525; background: #FFFFFF; padding: 6px 12px; border-radius: 999px">2 · Sorted for you</span>
