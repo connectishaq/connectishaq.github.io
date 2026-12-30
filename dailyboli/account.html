@@ -60,11 +60,14 @@
 (function () {
   const main = document.getElementById("main");
   // ?next=today (or admin): after signing in, go back to that page
-  const NEXT = { today: "today.html", admin: "admin.html" }[new URLSearchParams(location.search).get("next")] || "";
+  const NEXT = { today: "today.html", admin: "manage-59861fbc.html" }[new URLSearchParams(location.search).get("next")] || "";
   let phone = "";
 
   // ---------- sign in
-  function stepNumber(msg = "") {
+  const WHY = new URLSearchParams(location.search);
+  const adminNote = NEXT === "manage-59861fbc.html" ? (WHY.get("out") ? "You were signed out of admin everywhere. Sign in again to continue."
+    : WHY.get("why") === "expired" ? "For safety, admin sign-ins last 12 hours. Sign in again to continue." : "") : "";
+  function stepNumber(msg = adminNote) {
     main.innerHTML = `
       <div class="signin">
         <div class="card" style="display: flex; flex-direction: column; gap: 16px">
