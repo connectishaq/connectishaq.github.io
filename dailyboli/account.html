@@ -59,8 +59,8 @@
 <script>
 (function () {
   const main = document.getElementById("main");
-  // ?next=today: after signing in, go back to the daily list
-  const NEXT = new URLSearchParams(location.search).get("next") === "today" ? "today.html" : "";
+  // ?next=today (or admin): after signing in, go back to that page
+  const NEXT = { today: "today.html", admin: "admin.html" }[new URLSearchParams(location.search).get("next")] || "";
   let phone = "";
 
   // ---------- sign in

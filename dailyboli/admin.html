@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – DailyBoli</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/dailyboli/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/dailyboli/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/dailyboli/apple-touch-icon.png">
+<meta name="theme-color" content="#2F4BD8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
+<style>
+body { background: var(--bg); }
+.adm { max-width: 1240px; margin: 0 auto; padding: 28px 32px 64px; display: flex; flex-direction: column; gap: 24px; }
+.adm h1 { margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 30px; letter-spacing: -0.02em; }
+.adm h2 { margin: 0; font-size: 17px; font-family: 'Plus Jakarta Sans', Inter, sans-serif; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs a { padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: #FFF; }
+.tabs a.on { background: var(--ink); color: #FFF; border-color: var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.stat { background: #FFF; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.stat span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.stat b { font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 28px; letter-spacing: -0.02em; }
+.stat.money b { color: var(--ok); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.box { background: #FFF; border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; text-decoration: none; color: inherit; }
+.row:first-of-type { border-top: 0; }
+a.row:hover b { color: var(--blue); }
+.empty { color: var(--muted); font-size: 14px; }
+.pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pill.trial { background: #EEF2FF; color: var(--blue); } .pill.paid { background: #DCFCE7; color: #166534; }
+.pill.paused { background: #F1F5F9; color: var(--soft); } .pill.expired { background: #FEE2E2; color: #991B1B; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.toolbar .field { max-width: 340px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #FFF; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.chip.on { background: var(--ink); color: #FFF; border-color: var(--ink); }
+.chip:disabled { opacity: .45; cursor: default; }
+.tbl-wrap { background: #FFF; border: 1px solid var(--line); border-radius: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 14px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+tbody tr { cursor: pointer; } tbody tr:hover td { background: #F8FAFF; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.detail { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.kv { display: grid; grid-template-columns: 130px 1fr; gap: 8px 14px; font-size: 14px; margin: 0; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; }
+.confirm { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: #FFFBEB; border: 1px solid #FDE68A; font-size: 14px; }
+.okmsg { padding: 12px 14px; border-radius: 12px; background: #DCFCE7; color: #166534; font-size: 14px; font-weight: 600; }
+.errmsg { padding: 12px 14px; border-radius: 12px; background: #FEE2E2; color: #991B1B; font-size: 14px; font-weight: 600; }
+textarea.field { font: inherit; height: auto; min-height: 110px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
+.hint { font-size: 13px; color: var(--muted); line-height: 1.5; }
+label.check { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn.sm { height: 38px; padding: 0 16px; font-size: 14px; }
+.back { font-size: 14px; text-decoration: none; }
+@media (max-width: 900px) { .detail { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .adm { padding: 20px 16px 48px; } .kv { grid-template-columns: 110px 1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="./"><i><svg viewBox="0 0 1760 2106" aria-hidden="true"><path fill="#16237A" d="M 214 10 L 1236 86 C 1500 140 1715 300 1712 560 C 1709 735 1625 870 1530 952 Q 1508 970 1484 954 L 196 88 Q 170 70 177 44 Q 186 10 214 10 Z"/><path fill="#16237A" d="M 214 2096 L 1236 2020 C 1500 1966 1715 1806 1712 1546 C 1709 1371 1625 1236 1530 1154 Q 1508 1136 1484 1152 L 196 2018 Q 170 2036 177 2062 Q 186 2096 214 2096 Z"/><path fill="#2F4BD8" d="M 140 293 L 1203 1022 Q 1223 1037 1223 1053 Q 1223 1069 1203 1084 L 140 1813 Q 115 1830 94 1817 Q 75 1805 75 1782 L 75 1400 L 555 1071 Q 566 1062 566 1053 Q 566 1044 555 1035 L 75 706 L 75 324 Q 75 301 94 289 Q 115 276 140 293 Z"/></svg></i><span>Daily<b>Boli</b></span></a>
+  <nav class="nav"><a class="on" href="admin.html">Admin</a><a href="tenders.html">Site</a><a href="#" id="signout">Sign out</a></nav>
+</div></header>
+<main class="adm" id="main"><div class="box muted">Loading…</div></main>
+
+<script src="site.js?v=7"></script>
+<script>
+(function () {
+  const main = document.getElementById("main");
+  const esc = DB.esc;
+  const rs = (n) => "Rs " + Number(n || 0).toLocaleString("en-PK");
+  const day = (d) => d ? new Date(d + (d.length === 10 ? "T12:00:00+05:00" : "")).toLocaleDateString("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "short", year: "numeric" }) : "–";
+  const ago = (iso) => { if (!iso) return "–"; const h = (Date.now() - Date.parse(iso)) / 36e5; return h < 1 ? "just now" : h < 24 ? Math.floor(h) + "h ago" : Math.floor(h / 24) + "d ago"; };
+  const LABEL = { trial: "Trial", paid: "Paying", paused: "Paused", expired: "Ended" };
+  const pill = (s) => `<span class="pill ${esc(s)}">${LABEL[s] || esc(s)}</span>`;
+  const phoneNice = (p) => p ? `+${p.slice(0, 2)} ${p.slice(2, 5)} ${p.slice(5)}` : "";
+  const sizeName = (v) => !v ? "Any size" : v >= 1e7 ? `Up to Rs ${v / 1e7} crore` : `Up to Rs ${v / 1e5} lakh`;
+  const call = (a, d = {}) => DB.call(a, d, true);
+  document.getElementById("signout").addEventListener("click", (e) => { e.preventDefault(); DB.signOut(true); });
+
+  function tabs(on) {
+    return `<div class="tabs"><a href="#/" class="${on === "home" ? "on" : ""}">Overview</a><a href="#/customers" class="${on === "list" ? "on" : ""}">Customers</a></div>`;
+  }
+  function guard(r) {
+    if (r.status === 401) { location.href = "account.html?next=admin"; return true; }
+    if (r.status === 403) { main.innerHTML = `<div class="box"><h1>Not available</h1><p class="soft">This page is only for the DailyBoli owner.</p><a class="btn" href="./">Go to the website</a></div>`; return true; }
+    if (!r.ok) { main.innerHTML = `<div class="errmsg">Couldn't load this (${esc(r.error || r.status)}). Refresh to try again.</div>`; return true; }
+    return false;
+  }
+
+  // ---------- overview
+  async function home() {
+    main.innerHTML = tabs("home") + '<div class="box muted">Loading…</div>';
+    const r = await call("admin_overview"); if (guard(r)) return;
+    const k = r.counts, m = r.money, cv = r.conversion;
+    const line = (c, extra) => `<a class="row" href="#/c/${c.id}"><span><b>${esc(c.name)}</b><br><span class="muted">${phoneNice(c.whatsapp)}</span></span><span class="soft">${extra}</span></a>`;
+    main.innerHTML = tabs("home") + `
+      <h1>Overview</h1>
+      <div class="stats">
+        <div class="stat"><span>Paying</span><b>${k.paid}</b></div>
+        <div class="stat"><span>On trial</span><b>${k.trial}</b></div>
+        <div class="stat"><span>Paused</span><b>${k.paused}</b></div>
+        <div class="stat"><span>Ended</span><b>${k.expired}</b></div>
+        <div class="stat money"><span>Money this month</span><b>${rs(m.this_month)}</b></div>
+        <div class="stat"><span>All time</span><b>${rs(m.all_time)}</b></div>
+      </div>
+      <div class="cols">
+        <div class="box"><h2>Trials ending in 2 days</h2><p class="hint">Follow up: ask if the alerts were useful and share how to pay.</p>
+          ${r.trials_ending.length ? r.trials_ending.map((c) => line(c, "ends " + day(c.paid_until))).join("") : '<p class="empty">None right now.</p>'}</div>
+        <div class="box"><h2>Plans ending in 7 days</h2><p class="hint">They get an automatic reminder the day before.</p>
+          ${r.plans_ending.length ? r.plans_ending.map((c) => line(c, "ends " + day(c.paid_until))).join("") : '<p class="empty">None right now.</p>'}</div>
+        <div class="box"><h2>Recent payments</h2>
+          ${r.recent_payments.length ? r.recent_payments.map((p) => `<a class="row" href="#/c/${p.customer_id}"><span><b>${esc(p.name)}</b><br><span class="muted">${day(p.at.slice(0, 10))}</span></span><span class="soft">${p.kind === "paid" ? (p.period === "year" ? "1 year · " : "1 month · ") + rs(p.amount) : "+" + p.days + " free days"}</span></a>`).join("") : '<p class="empty">No payments yet.</p>'}</div>
+        <div class="box"><h2>Growth</h2>
+          <div class="row"><span>New sign-ups, last 7 days</span><b>${r.joined.last_7_days}</b></div>
+          <div class="row"><span>New sign-ups, last 30 days</span><b>${r.joined.last_30_days}</b></div>
+          <div class="row"><span>Trials that became paying</span><b>${cv.eligible ? Math.round(cv.paid / cv.eligible * 100) + "%" : "–"}</b></div>
+          <p class="hint">${cv.paid} of ${cv.eligible} customers who joined over 7 days ago have paid at least once. Prices: ${rs(m.price_month)} a month, ${rs(m.price_year)} a year.</p></div>
+      </div>`;
+  }
+
+  // ---------- customer list
+  let all = null, filt = "all", q = "";
+  async function list() {
+    main.innerHTML = tabs("list") + '<div class="box muted">Loading…</div>';
+    const r = await call("admin_customers"); if (guard(r)) return;
+    all = r.customers;
+    const soonDay = new Date(Date.now() + 5 * 36e5 + 7 * 864e5).toISOString().slice(0, 10);
+    const F = { all: "All", trial: "Trial", paid: "Paying", paused: "Paused", expired: "Ended", soon: "Ending in 7 days" };
+    main.innerHTML = tabs("list") + `
+      <h1>Customers <span class="muted" style="font-size: 18px">${all.length}</span></h1>
+      <div class="toolbar"><input class="field" id="q" type="search" placeholder="Search name, number or trade" aria-label="Search customers" value="${esc(q)}">
+        <div class="chips" id="f">${Object.entries(F).map(([k, v]) => `<button type="button" class="chip${k === filt ? " on" : ""}" data-f="${k}">${v}</button>`).join("")}</div></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Customer</th><th>Status</th><th>Trades</th><th>Ends</th><th>Joined</th><th>Last message</th></tr></thead><tbody id="rows"></tbody></table></div>`;
+    const draw = () => {
+      const t = q.toLowerCase().replace(/\s+/g, "");
+      const rows = all.filter((c) => (filt === "all" || (filt === "soon" ? c.paid_until && c.status !== "expired" && c.paid_until <= soonDay : c.status === filt))
+        && (!t || (c.name + c.whatsapp + "0" + c.whatsapp.slice(2) + (c.trades || []).join("")).toLowerCase().replace(/\s+/g, "").includes(t)));
+      document.getElementById("rows").innerHTML = rows.length ? rows.map((c) => `<tr data-id="${c.id}" tabindex="0">
+        <td><b>${esc(c.name)}</b><br><span class="muted">${phoneNice(c.whatsapp)}</span></td><td>${pill(c.status)}</td>
+        <td>${esc((c.trades || []).slice(0, 2).join(", "))}${(c.trades || []).length > 2 ? ` <span class="muted">+${c.trades.length - 2}</span>` : ""}</td>
+        <td class="num">${day(c.paid_until)}</td><td class="num">${day(c.created_at.slice(0, 10))}</td><td class="num">${ago(c.last_message)}</td></tr>`).join("")
+        : `<tr><td colspan="6" class="empty">No customers match.</td></tr>`;
+    };
+    draw();
+    document.getElementById("q").addEventListener("input", (e) => { q = e.target.value; draw(); });
+    document.getElementById("f").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (!b) return; filt = b.dataset.f;
+      document.querySelectorAll("#f .chip").forEach((x) => x.classList.toggle("on", x === b)); draw(); });
+    const open = (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) location.hash = "#/c/" + tr.dataset.id; };
+    document.getElementById("rows").addEventListener("click", open);
+    document.getElementById("rows").addEventListener("keydown", (e) => { if (e.key === "Enter") open(e); });
+  }
+
+  // ---------- one customer
+  async function customer(id, flash = "") {
+    main.innerHTML = '<div class="box muted">Loading…</div>';
+    const r = await call("admin_customer", { id }); if (guard(r)) return;
+    const c = r.customer;
+    const window24 = c.last_message && Date.now() - Date.parse(c.last_message) < 23.5 * 36e5;
+    let trades = new Set(c.trades || []);
+    main.innerHTML = `
+      <a class="back" href="#/customers">← All customers</a>
+      ${flash}
+      <div class="toolbar" style="justify-content: space-between"><div><h1>${esc(c.name)}</h1><p class="soft" style="margin: 6px 0 0">${phoneNice(c.whatsapp)} · ${pill(c.status)}</p></div>
+        <a class="btn ghost sm" href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener">Open their chat ↗</a></div>
+      <div class="detail">
+        <div class="stack">
+          <div class="box"><h2>Record a payment</h2>
+            <p class="hint">Adds the time on top of what's left, same as the PAID command on WhatsApp.</p>
+            <input class="field" id="note" placeholder="Note, e.g. JazzCash ref 1234 (optional)" aria-label="Payment note">
+            <label class="check"><input type="checkbox" id="thank" ${window24 ? "checked" : ""}> Send a thank-you on WhatsApp</label>
+            <p class="hint">${window24 ? "They messaged in the last 24 hours, so WhatsApp allows the message." : "They haven't messaged in 24 hours, so WhatsApp may block the thank-you. You can still record the payment."}</p>
+            <div class="btns"><button class="btn sm" data-pay="month">1 month · ${rs(2000)}</button><button class="btn sm" data-pay="year">1 year · ${rs(20000)}</button></div>
+            <div id="payconfirm"></div></div>
+          <div class="box"><h2>Give free days</h2><p class="hint">For a longer trial or as goodwill. Turns alerts back on if the plan had ended.</p>
+            <div class="btns">${[3, 7, 14, 30].map((d) => `<button class="btn ghost sm" data-days="${d}">+${d} days</button>`).join("")}</div><div id="dayconfirm"></div></div>
+          <div class="box"><h2>Alerts</h2>
+            <label class="check"><input type="checkbox" id="active" ${c.active ? "checked" : ""}> Alerts are on</label>
+            <h2 style="font-size: 14px; margin-top: 6px">Trades <span class="muted" id="tcount">${trades.size}/6</span></h2>
+            <div class="chips" id="trades">${r.all_trades.map((t) => `<button type="button" class="chip${trades.has(t) ? " on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+            <h2 style="font-size: 14px; margin-top: 6px">Biggest job</h2>
+            <select class="field" id="size" style="max-width: 260px">${r.sizes.map((v) => `<option value="${v}"${(c.max_cost || 0) === v ? " selected" : ""}>${sizeName(v)}</option>`).join("")}</select>
+            <div class="btns"><button class="btn sm" id="saveAlerts">Save alerts</button></div></div>
+        </div>
+        <div class="stack">
+          <div class="box"><h2>Details</h2><dl class="kv">
+            <dt>Plan</dt><dd>${esc(c.plan)}</dd><dt>Ends</dt><dd>${day(c.paid_until)}</dd>
+            <dt>Joined</dt><dd>${day(c.created_at.slice(0, 10))}</dd><dt>Last message</dt><dd>${ago(c.last_message)}</dd>
+            <dt>Alerts, 30 days</dt><dd>${r.sent_30_days} tenders sent</dd></dl>
+            <details><summary style="cursor: pointer; font-size: 14px; font-weight: 600">Correct plan or end date</summary>
+              <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+                <select class="field" id="plan">${["trial", "monthly", "yearly", "expired"].map((p) => `<option${p === c.plan ? " selected" : ""}>${p}</option>`).join("")}</select>
+                <input class="field" type="date" id="until" value="${esc(c.paid_until || "")}" aria-label="Plan end date">
+                <p class="hint">Only for fixing mistakes. Payments should go through "Record a payment" so they count in the money totals.</p>
+                <div class="btns"><button class="btn ghost sm" id="savePlan">Save plan</button></div></div></details></div>
+          <div class="box"><h2>Notes</h2><textarea class="field" id="notes" aria-label="Notes" placeholder="Anything to remember about this customer">${esc(c.notes || "")}</textarea>
+            <div class="btns"><button class="btn ghost sm" id="saveNotes">Save notes</button></div></div>
+          <div class="box"><h2>Payments</h2>${r.payments.length ? r.payments.map((p) => `<div class="row"><span>${p.kind === "paid" ? (p.period === "year" ? "1 year" : "1 month") + " · " + rs(p.amount) : "+" + p.days + " free days"}</span><span class="muted">${day(p.at.slice(0, 10))} → ${day(p.until)}</span></div>`).join("") : '<p class="empty">No payments yet.</p>'}</div>
+          <div class="box"><h2>Recent alerts</h2>${r.sent.length ? r.sent.map((s) => `<a class="row" href="t.html?no=${encodeURIComponent(s.tender_no)}" target="_blank" rel="noopener"><span>${esc((s.tenders && s.tenders.title) || s.tender_no).slice(0, 90)}</span><span class="muted" style="white-space: nowrap">${ago(s.sent_at)}</span></a>`).join("") : '<p class="empty">Nothing sent in 30 days.</p>'}</div>
+        </div>
+      </div>`;
+
+    const done = async (res, okText) => {
+      if (res.ok) return customer(id, `<div class="okmsg">${okText}</div>`);
+      main.insertAdjacentHTML("afterbegin", `<div class="errmsg">Didn't save: ${esc(res.error || res.status)}</div>`);
+    };
+    const ask = (box, text, go) => {
+      box.innerHTML = `<div class="confirm"><span>${text}</span><div class="btns"><button class="btn sm" data-yes>Yes, do it</button><button class="btn ghost sm" data-no>Cancel</button></div></div>`;
+      box.querySelector("[data-no]").onclick = () => { box.innerHTML = ""; };
+      box.querySelector("[data-yes]").onclick = async (e) => { e.target.disabled = true; await go(); };
+    };
+    main.querySelectorAll("[data-pay]").forEach((b) => b.onclick = () => {
+      const period = b.dataset.pay;
+      ask(document.getElementById("payconfirm"), `Record ${period === "year" ? "1 year (Rs 20,000)" : "1 month (Rs 2,000)"} for <b>${esc(c.name)}</b>?`, async () => {
+        const thank = document.getElementById("thank").checked;
+        const res = await call("admin_payment", { id, period, note: document.getElementById("note").value, message: thank });
+        done(res, `Payment recorded. Alerts are on until ${day(res.until)}.` + (!thank ? "" : res.messaged ? " Thank-you sent on WhatsApp." : " The WhatsApp thank-you couldn't be sent: message them yourself."));
+      });
+    });
+    main.querySelectorAll("[data-days]").forEach((b) => b.onclick = () => {
+      const days = +b.dataset.days;
+      ask(document.getElementById("dayconfirm"), `Give <b>${esc(c.name)}</b> ${days} free days?`, async () => {
+        const res = await call("admin_extend", { id, days, message: true });
+        done(res, `Added ${days} days. Alerts are on until ${day(res.until)}.${res.messaged ? " They were told on WhatsApp." : ""}`);
+      });
+    });
+    document.getElementById("trades").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-t]"); if (!b) return;
+      const t = b.dataset.t;
+      if (trades.has(t)) trades.delete(t); else if (trades.size < 6) trades.add(t);
+      b.classList.toggle("on", trades.has(t)); document.getElementById("tcount").textContent = trades.size + "/6";
+    });
+    document.getElementById("saveAlerts").onclick = async () => done(await call("admin_update", { id, trades: [...trades], active: document.getElementById("active").checked, max_cost: +document.getElementById("size").value }), "Alerts saved.");
+    document.getElementById("saveNotes").onclick = async () => done(await call("admin_update", { id, notes: document.getElementById("notes").value }), "Notes saved.");
+    document.getElementById("savePlan").onclick = async () => done(await call("admin_update", { id, plan: document.getElementById("plan").value, paid_until: document.getElementById("until").value }), "Plan saved.");
+  }
+
+  function route() {
+    if (!DB.token()) { location.href = "account.html?next=admin"; return; }
+    const h = location.hash;
+    const m = h.match(/^#\/c\/(\d+)/);
+    window.scrollTo(0, 0);
+    if (m) return customer(+m[1]);
+    if (h.startsWith("#/customers")) return list();
+    return home();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
