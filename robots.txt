@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://connectishaq.github.io/dailyboli/sitemap.xml
+Sitemap: https://dailyboli.com/sitemap.xml

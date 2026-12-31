@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · DailyBoli</title>
+<meta name="robots" content="noindex">
+<script>
+  // Old links (connectishaq.github.io/dailyboli/...) now live at the root of dailyboli.com.
+  (function () {
+    var p = location.pathname;
+    if (/^\/dailyboli(\/|$)/.test(p)) {
+      var to = p.replace(/^\/dailyboli/, "") || "/";
+      location.replace("https://dailyboli.com" + to + location.search + location.hash);
+    }
+  })();
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=9">
+<style>
+  .nf{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px}
+  .nf h1{font:700 40px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+  .nf p{color:#5B6170;margin:0 0 28px;font-size:18px}
+</style>
+</head>
+<body>
+<main class="nf">
+  <h1>This page isn't here.</h1>
+  <p>It may have moved. Try the open tenders list or the home page.</p>
+  <div><a class="btn" href="/tenders.html">Open tenders</a> &nbsp; <a href="/">Home</a></div>
+</main>
+</body>
+</html>
